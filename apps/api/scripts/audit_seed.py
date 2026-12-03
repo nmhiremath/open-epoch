@@ -19,13 +19,14 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "apps" / "api" / "src"))
 sys.path.insert(0, str(ROOT / "packages" / "spec" / "python"))
 
-from open_epoch_api.paths import ensure_epochspec_importable  # noqa: E402
+from open_epoch_api.paths import ensure_epochspec_importable
 
 ensure_epochspec_importable()
 
-from epochspec.models import SceneItem  # noqa: E402
+from epochspec.models import SceneItem
+from pydantic import ValidationError
 
-from open_epoch_api.scene import (  # noqa: E402
+from open_epoch_api.scene import (
     ComparisonRecord,
     ItemRecord,
     SceneBuildError,
@@ -33,8 +34,8 @@ from open_epoch_api.scene import (  # noqa: E402
     compose_scene,
     max_significance_tier,
 )
-from open_epoch_api.seed import SeedError, validate_catalog  # noqa: E402
-from open_epoch_api.seed_data import Catalog, EventSeed, PeriodSeed, build_catalog  # noqa: E402
+from open_epoch_api.seed import SeedError, validate_catalog
+from open_epoch_api.seed_data import Catalog, EventSeed, PeriodSeed, build_catalog
 
 ERA_ORDER = (
     "Cosmic",
@@ -206,12 +207,16 @@ def regional_age_errors(items: list[ItemRecord]) -> list[str]:
                 f"{item.id}: title {item.title!r} is a global age name. "
                 "Name the region in the title."
             )
-        if human_region(item.spatial_scope) is None and item.system in HUMAN_SYSTEMS:
-            if item.spatial_scope.casefold().strip() not in GENERIC_SCOPES:
-                found.append(
-                    f"{item.id}: human spatial_scope {item.spatial_scope!r} "
-                    "does not map to a major region"
-                )
+        scope = item.spatial_scope.casefold().strip()
+        if (
+            human_region(item.spatial_scope) is None
+            and item.system in HUMAN_SYSTEMS
+            and scope not in GENERIC_SCOPES
+        ):
+            found.append(
+                f"{item.id}: human spatial_scope {item.spatial_scope!r} "
+                "does not map to a major region"
+            )
     for tag in AGE_TAGS:
         tagged = [item for item in items if tag in (item.tags or [])]
         seen: dict[str, str] = {}
@@ -478,7 +483,7 @@ def _scene_errors(catalog: Catalog, items: list[ItemRecord]) -> tuple[list[str],
     for item in items:
         try:
             SceneItem.model_validate(_item_payload(item))
-        except Exception as exc:
+        except ValidationError as exc:
             found.append(f"{item.id}: EpochSpec item rejected: {exc}")
     comparisons = [
         ComparisonRecord(
@@ -554,7 +559,7 @@ def _compose(
             comparisons=comparisons,
             generated_at="2000-01-01T00:00:00Z",
         )
-    except (SceneBuildError, Exception) as exc:
+    except SceneBuildError as exc:
         found.append(f"{label}: SceneSpec rejected: {exc}")
         return False
     return True

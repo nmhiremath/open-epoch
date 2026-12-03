@@ -9,17 +9,16 @@ from datetime import datetime
 from pathlib import Path
 
 import asyncpg
+from epochspec.models import SceneSpec
 from jsonschema import Draft202012Validator
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from starlette.testclient import TestClient
+
 from open_epoch_api.paths import repo_root
 from open_epoch_api.scene import max_significance_tier
 from open_epoch_api.seed import seed_catalog
 from open_epoch_api.seed_data import build_catalog
 from open_epoch_api.tokens import require_color_token
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
-from starlette.testclient import TestClient
-
-from epochspec.models import SceneSpec
-
 from tests.support import connect_kwargs
 
 HEX = re.compile(r"#[0-9A-Fa-f]{6}")
@@ -47,7 +46,7 @@ def assert_scene(payload: dict) -> None:
     dumped = model.model_dump(mode="json", exclude_none=True)
     again = list(_schema_validator().iter_errors(dumped))
     assert not again
-    datetime.fromisoformat(payload["meta"]["generated_at"].replace("Z", "+00:00"))
+    datetime.fromisoformat(payload["meta"]["generated_at"])
     assert payload["version"] == "1.0"
     assert payload["meta"]["scale_units"] == "years_before_2000ce"
     assert "start_bp" in payload["viewport"]

@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from functools import lru_cache
 
 from jsonschema import Draft202012Validator
@@ -21,9 +21,9 @@ from open_epoch_api.paths import ensure_epochspec_importable, repo_root
 
 ensure_epochspec_importable()
 
-from epochspec.models import SceneSpec  # noqa: E402
+from epochspec.models import SceneSpec
 
-from open_epoch_api.tokens import TRACKS, require_color_token  # noqa: E402
+from open_epoch_api.tokens import TRACKS, require_color_token
 
 GENERIC_SCOPES = frozenset(
     {"Earth", "Solar System", "observable universe", "multiple regions"}
@@ -384,7 +384,7 @@ def _fmt(value: float) -> str:
 
 
 def _now() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 @lru_cache(maxsize=1)

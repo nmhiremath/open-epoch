@@ -41,7 +41,7 @@ def _require_layout(root: Path) -> None:
 def ensure_epochspec_importable() -> None:
     """Import the contract package from the checkout when it is not installed."""
     try:
-        import epochspec  # noqa: F401
+        import epochspec
     except ImportError:
         spec_python = repo_root() / "packages" / "spec" / "python"
         sys.path.insert(0, str(spec_python))

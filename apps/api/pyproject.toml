@@ -19,7 +19,13 @@ dependencies = [
 dev = [
     "pytest>=8",
     "httpx>=0.27",
+    "ruff==0.17.6",
 ]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
 
 [project.scripts]
 open-epoch-seed = "open_epoch_api.seed:main"

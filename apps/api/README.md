@@ -74,8 +74,11 @@ The fixture creates that database if the role can, drops and recreates `public`,
 
 ```bash
 python3 apps/api/scripts/audit_seed.py      # from the repo root; no database required
+python3 apps/api/evals/run_evals.py         # needs DATABASE_URL after migrate and seed
 python3 packages/spec/scripts/validate.py   # from the repo root; unchanged by this app
 ```
+
+`run_evals.py` builds one scene per question in `evals/golden_questions.json` and checks EpochSpec compliance and the date math. Hosting for this image, the web app, and Postgres is in [deployments](../../docs/process/deployments.md).
 
 ## Image
 
