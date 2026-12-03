@@ -161,7 +161,15 @@ def test_graphql_get_and_post_presets(client: TestClient):
     assert fetched.json() == posted
     presets = posted["data"]["presets"]
     by_id = {row["id"]: row for row in presets}
-    assert "big-bang-to-present" in by_id
+    assert {
+        "big-bang-to-present",
+        "earth-deep-time",
+        "dinosaurs-and-empires",
+        "ancient-civilizations",
+        "holocene-worlds",
+        "classical-states",
+        "modern-era",
+    } <= set(by_id)
     cosmic = by_id["big-bang-to-present"]
     assert cosmic["scaleMode"] == "LOG"
     assert cosmic["startBp"] == 14_000_000_000
@@ -169,9 +177,15 @@ def test_graphql_get_and_post_presets(client: TestClient):
     assert cosmic["focusBp"] == 315_000
     dinosaurs = by_id["dinosaurs-and-empires"]
     assert dinosaurs["scaleMode"] == "LINEAR"
+    earth = by_id["earth-deep-time"]
+    assert earth["scaleMode"] == "LOG"
+    assert earth["startBp"] == 4_600_000_000
+    modern = by_id["modern-era"]
+    assert modern["scaleMode"] == "LINEAR"
+    assert modern["endBp"] == 0
 
 
-def test_comparisons_query_has_the_two_gaps(client: TestClient):
+def test_comparisons_query_has_the_teaching_gaps(client: TestClient):
     body = graphql(
         client,
         "{ comparisons { id label note spans { label startBp endBp itemIds } } }",
@@ -180,6 +194,8 @@ def test_comparisons_query_has_the_two_gaps(client: TestClient):
     assert set(rows) == {
         "stegosaurus-to-trex-vs-present",
         "dinosaur-span-vs-roman-empire",
+        "cleopatra-closer-to-moon-than-pyramid",
+        "indus-mesopotamia-vs-industrial-era",
     }
     gap = rows["stegosaurus-to-trex-vs-present"]["spans"]
     assert gap[0]["startBp"] - gap[0]["endBp"] == 80_000_000
@@ -190,6 +206,14 @@ def test_comparisons_query_has_the_two_gaps(client: TestClient):
     rome_years = dino[1]["startBp"] - dino[1]["endBp"]
     assert rome_years == 502
     assert dinosaur_years > rome_years * 1000
+    cleopatra = rows["cleopatra-closer-to-moon-than-pyramid"]["spans"]
+    pyramid_gap = cleopatra[0]["startBp"] - cleopatra[0]["endBp"]
+    moon_gap = cleopatra[1]["startBp"] - cleopatra[1]["endBp"]
+    assert pyramid_gap > moon_gap
+    urban = rows["indus-mesopotamia-vs-industrial-era"]["spans"]
+    industrial = urban[-1]["startBp"] - urban[-1]["endBp"]
+    assert urban[0]["startBp"] - urban[0]["endBp"] > industrial
+    assert urban[1]["startBp"] - urban[1]["endBp"] > industrial
 
 
 def test_cosmic_scene_validates_and_culls_to_tier_one(client: TestClient):
@@ -261,7 +285,13 @@ def test_tier_three_appears_only_when_the_span_narrows(client: TestClient):
 
 def test_pack_filter_keeps_cosmic_anchors(client: TestClient):
     payload = scene(client, 14_000_000_000, 13_000_000_000, packs=["cosmic"])
-    assert ids(payload) == {"big-bang", "last-scattering", "first-stars"}
+    assert ids(payload) == {
+        "big-bang",
+        "last-scattering",
+        "first-stars",
+        "first-galaxies",
+        "milky-way",
+    }
     assert [track["color_token"] for track in payload["tracks"]] == ["indigo"]
     culled = scene(client, 14_000_000_000, 0, packs=["cosmic"])
     assert ids(culled) == {"big-bang"}
@@ -280,13 +310,13 @@ def test_unknown_pack_and_inverted_window_are_errors(client: TestClient):
 
 
 def test_regional_skew_sets_coverage_warning(client: TestClient):
-    payload = scene(client, 4_680, 4_650, mode="LINEAR")
-    assert "old-kingdom-egypt" in ids(payload)
-    assert "indus-tradition" not in ids(payload)
+    asyncio.run(_insert_scoped_probe())
+    payload = scene(client, -1, -5, mode="LINEAR")
+    assert ids(payload) == {"probe-oceania-only"}
     warning = payload["meta"]["coverage_warning"]
     assert "Regionally skewed" in warning
-    assert "Northeast Africa" in warning
-    assert "Northeast Africa" in payload["meta"]["bias_audit_notes"]
+    assert "Oceania" in warning
+    assert "Oceania" in payload["meta"]["bias_audit_notes"]
 
 
 def test_a_multi_region_holocene_scene_has_no_coverage_warning(client: TestClient):
@@ -324,14 +354,15 @@ def test_tier_four_and_five_culling(client: TestClient):
 
 def test_seed_is_idempotent_and_teaches_the_gaps():
     catalog = build_catalog()
-    assert catalog.anchor_count == 34
-    assert len(catalog.comparisons) == 2
+    assert 120 <= catalog.anchor_count <= 150
+    assert 6 <= len(catalog.presets) <= 8
+    assert 3 <= len(catalog.comparisons) <= 4
     counts = asyncio.run(_seed_twice())
-    assert counts["periods"] == 25
-    assert counts["events"] == 9
-    assert counts["after_periods"] == 25
-    assert counts["after_events"] == 9
-    assert counts["after_comparisons"] == 2
+    assert counts["first"] == counts["second"]
+    assert counts["after_periods"] == counts["first"]["periods"] == len(catalog.periods)
+    assert counts["after_events"] == counts["first"]["events"] == len(catalog.events)
+    assert counts["after_comparisons"] == len(catalog.comparisons)
+    assert counts["after_presets"] == len(catalog.presets)
     stego_end = counts["stego_end"]
     trex_start = counts["trex_start"]
     trex_end = counts["trex_end"]
@@ -385,6 +416,27 @@ def test_tables_have_the_walking_skeleton_columns():
     assert {"label", "note", "spans"} <= columns["comparisons"]
     assert "domain" not in columns["periods"]
     assert "system" not in columns["events"]
+
+
+async def _insert_scoped_probe() -> None:
+    conn = await asyncpg.connect(**connect_kwargs())
+    try:
+        await conn.execute(
+            """
+            INSERT INTO events (
+                id, title, summary, domain, region, scale_level, pack_ids,
+                start_bp, end_bp, uncertainty_years, precision, significance_tier,
+                sources, status, track_id
+            ) VALUES (
+                'probe-oceania-only', 'Probe', 'A single-region probe after 2000 CE.',
+                'historical', 'Oceania', 5, ARRAY['human-history'],
+                -3, -3, 0, 'year', 5,
+                '[{"title": "Test"}]'::jsonb, 'canonical', 'humanity'
+            )
+            """
+        )
+    finally:
+        await conn.close()
 
 
 async def _insert_probe(item_id: str, *, status: str, tier: int, at: float) -> None:
@@ -465,13 +517,14 @@ async def _seed_twice() -> dict:
     factory = async_sessionmaker(engine, expire_on_commit=False)
     try:
         async with factory() as session:
-            await seed_catalog(session)
+            first = await seed_catalog(session)
             await session.commit()
-            await seed_catalog(session)
+            second = await seed_catalog(session)
             await session.commit()
             periods = await session.scalar(_count("periods"))
             events = await session.scalar(_count("events"))
             comparisons = await session.scalar(_count("comparisons"))
+            presets = await session.scalar(_count("presets"))
             stego_end = await session.scalar(_value("periods", "end_bp", "stegosaurus"))
             trex_start = await session.scalar(_value("periods", "start_bp", "tyrannosaurus-rex"))
             trex_end = await session.scalar(_value("periods", "end_bp", "tyrannosaurus-rex"))
@@ -483,11 +536,12 @@ async def _seed_twice() -> dict:
             han_end = await session.scalar(_value("periods", "end_bp", "han-dynasty"))
             big_bang = await session.scalar(_value("events", "start_bp", "big-bang"))
         return {
-            "periods": 25,
-            "events": 9,
+            "first": first,
+            "second": second,
             "after_periods": periods,
             "after_events": events,
             "after_comparisons": comparisons,
+            "after_presets": presets,
             "stego_end": stego_end,
             "trex_start": trex_start,
             "trex_end": trex_end,
