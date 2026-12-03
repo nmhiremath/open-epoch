@@ -35,12 +35,18 @@ class SeedError(ValueError):
 
 
 def validate_catalog(catalog: Catalog) -> None:
-    if not 30 <= catalog.anchor_count <= 40:
+    if not 120 <= catalog.anchor_count <= 150:
         raise SeedError(
-            f"anchor count must stay near 30 (got {catalog.anchor_count})"
+            f"anchor count must stay between 120 and 150 (got {catalog.anchor_count})"
         )
-    if len(catalog.comparisons) != 2:
-        raise SeedError("the walking skeleton ships exactly two comparisons")
+    if not 6 <= len(catalog.presets) <= 8:
+        raise SeedError(
+            f"preset count must stay between 6 and 8 (got {len(catalog.presets)})"
+        )
+    if not 3 <= len(catalog.comparisons) <= 4:
+        raise SeedError(
+            f"comparison count must stay between 3 and 4 (got {len(catalog.comparisons)})"
+        )
 
     ids: dict[str, str] = {}
     parents: dict[str, str | None] = {}

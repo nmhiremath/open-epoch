@@ -1,10 +1,10 @@
-"""Curated walking-skeleton catalog.
+"""Curated catalog from 13.8 billion years before 2000 CE to the present.
 
-About thirty anchors from 13.8 billion years before 2000 CE to the present,
-plus two comparisons that make a gap visible: Stegosaurus to *T. rex* is
-longer than *T. rex* to the present, and the non-avian dinosaur span dwarfs
-the Western Roman Empire. Shared anchors use the same bounds as the fixtures
-in ``packages/spec/fixtures``.
+The walking-skeleton anchors stay in this module, with the same bounds as the
+fixtures in ``packages/spec/fixtures``. ``seed_balanced`` adds the regional
+and deep-time rows that bring the catalog to about 140 items, plus the
+geological, ancient-civilization, and modern presets and two further
+comparisons.
 
 Every row is canonical. A later ingestion path must set ``status`` to staged
 itself; this catalog refuses to.
@@ -206,6 +206,7 @@ def build_catalog() -> Catalog:
                 src(
                     "Great Oxidation Event (teaching envelope)",
                     "A multi-step rise in atmospheric oxygen centered roughly 2.4–2.1 Ga. The bounds are an envelope, not a ratified GSSP pair.",
+                    "https://www.nature.com/articles/nature13068",
                 ),
             ),
             perspective_notes="Proxy records disagree on the steps. Narrate a long change, not a switch thrown in a single year.",
@@ -466,6 +467,7 @@ def build_catalog() -> Catalog:
                 src(
                     "Multi-regional early cultivation",
                     "Comparative archaeological syntheses place independent cultivation in several regions across the early and middle Holocene. This item is that envelope, not a single site date.",
+                    "https://www.britannica.com/topic/agriculture",
                 ),
             ),
             perspective_notes="Collapsing this into the Neolithic in the Fertile Crescent erases parallel histories.",
@@ -493,6 +495,7 @@ def build_catalog() -> Catalog:
                 src(
                     "Independent early scripts",
                     "Conventional appearances: Mesopotamian proto-cuneiform near 3400 BCE (5,399 years before 2000 CE), with Egyptian, Chinese, and Mesoamerican traditions later and not derived from one another in a single line. The later bound, near 300 CE, closes the envelope rather than dating one inscription.",
+                    "https://www.britannica.com/topic/writing",
                 ),
             ),
             perspective_notes="Do not narrate writing as a single invention that diffused from one cradle to everyone else.",
@@ -519,7 +522,8 @@ def build_catalog() -> Catalog:
                 src(
                     "Conventional dynastic chronology",
                     "The 2686–2181 BCE window is the classroom chronology derived from Manetho and king lists. Absolute years move by decades depending on the reconstruction. 2686 BCE is 4,685 years before 2000 CE.",
-                    perspective="One Nile-valley polity. It does not stand in for Egypt before or after these dynasties, or for the rest of Africa.",
+                    "https://www.britannica.com/place/ancient-Egypt/The-Old-Kingdom",
+                    "One Nile-valley polity. It does not stand in for Egypt before or after these dynasties, or for the rest of Africa.",
                 ),
             ),
             perspective_notes="Pair this with Aksum, Mali, and the cultivation envelope before narrating Africa as a single ancient kingdom.",
@@ -544,7 +548,8 @@ def build_catalog() -> Catalog:
                 src(
                     "Conventional archaeological chronology",
                     "The Mature Harappan phase is commonly placed around 2600–1900 BCE. Site chronologies differ. This is that teaching envelope.",
-                    perspective="A South Asian urban tradition. The undeciphered script is not treated here as a derivative of cuneiform.",
+                    "https://www.britannica.com/topic/Indus-civilization",
+                    "A South Asian urban tradition. The undeciphered script is not treated here as a derivative of cuneiform.",
                 ),
             ),
             aliases=("Harappan", "Indus Valley Civilization"),
@@ -568,7 +573,8 @@ def build_catalog() -> Catalog:
                 src(
                     "Conventional archaeological chronology",
                     "Teaching span for the Olmec horizon, roughly 1200–400 BCE. Individual centers rise and fall inside it.",
-                    perspective="A Mesoamerican cultural horizon. Later Maya and Mexica histories are not children of a single Olmec state in this seed.",
+                    "https://www.britannica.com/topic/Olmec",
+                    "A Mesoamerican cultural horizon. Later Maya and Mexica histories are not children of a single Olmec state in this seed.",
                 ),
             ),
             aliases=("Olmec",),
@@ -592,7 +598,8 @@ def build_catalog() -> Catalog:
                 src(
                     "Conventional political periodization",
                     "27 BCE is the year of Augustus's constitutional settlement; 476 CE is the deposition of the last western emperor. Conversion: a BCE year Y is 1999 + Y years before 2000 CE; a CE year Y is 2000 − Y.",
-                    perspective="A classroom definition of one Mediterranean state. It is not the only polity of those centuries, and the eastern empire continued.",
+                    "https://www.britannica.com/place/Roman-Empire",
+                    "A classroom definition of one Mediterranean state. It is not the only polity of those centuries, and the eastern empire continued.",
                 ),
             ),
             perspective_notes="The ±20 years marks the argument over when the Empire begins (Actium in 31 BCE is another choice), not doubt about the arithmetic. Pair this with the Han dynasty before narrating Rome versus the dinosaurs as if Rome were the human present.",
@@ -618,7 +625,8 @@ def build_catalog() -> Catalog:
                 src(
                     "Conventional political periodization",
                     "202 BCE to 220 CE, including the Wang Mang interval inside one teaching span. 202 BCE is 2,201 years before 2000 CE; 220 CE is 1,780 years before 2000 CE.",
-                    perspective="A Chinese dynastic period. Shown here because it overlaps the Western Roman Empire and is erased by a Rome-only human track.",
+                    "https://www.britannica.com/topic/Han-dynasty",
+                    "A Chinese dynastic period. Shown here because it overlaps the Western Roman Empire and is erased by a Rome-only human track.",
                 ),
             ),
             perspective_notes="Splitting out Wang Mang (9–23 CE) changes the edges by years, not the comparison with deep time.",
@@ -644,7 +652,8 @@ def build_catalog() -> Catalog:
                 src(
                     "Conventional political periodization",
                     "Classroom envelopes place Aksum's rise near the 1st century CE and its fading as a Red Sea power in the 10th. The edges are not a single coronation and a single deposition.",
-                    perspective="A Horn of Africa state. Included so the Roman centuries are not the only African story, and not the only story.",
+                    "https://www.britannica.com/place/Aksum-ancient-kingdom",
+                    "A Horn of Africa state. Included so the Roman centuries are not the only African story, and not the only story.",
                 ),
             ),
             perspective_notes="The ±50 years sits on both edges. Do not narrate Aksum as a Roman province.",
@@ -669,7 +678,8 @@ def build_catalog() -> Catalog:
                 src(
                     "Conventional political periodization",
                     "1235 CE is the traditional date tied to Sundiata. The later bound, 1600 CE, is a round close after a long decline, not a single day the empire ended. 1235 CE is 765 years before 2000 CE.",
-                    perspective="A West African empire. Mansa Musa's 1324 pilgrimage is inside this span and is not the whole span.",
+                    "https://www.britannica.com/place/Mali-historical-empire-Africa",
+                    "A West African empire. Mansa Musa's 1324 pilgrimage is inside this span and is not the whole span.",
                 ),
             ),
             perspective_notes="The end is a fade. ±30 years does not capture every argument about the early 13th century, and it should not be spoken as a day.",
@@ -694,7 +704,8 @@ def build_catalog() -> Catalog:
                 src(
                     "Conventional archaeological chronology",
                     "The Lohmann-phase beginning of the Cahokia city is commonly placed near 1050 CE, with the urban center much reduced by about 1350 CE. Neighborhoods and the wider Mississippian world are not this one site.",
-                    perspective="A North American city. Not a lost tribe, and not a footnote to a later European map.",
+                    "https://whc.unesco.org/en/list/198/",
+                    "A North American city. Not a lost tribe, and not a footnote to a later European map.",
                 ),
             ),
             perspective_notes="The bounds are an archaeological envelope for the city, not a dynasty's reign.",
@@ -718,7 +729,8 @@ def build_catalog() -> Catalog:
                 src(
                     "Conventional political periodization",
                     "1438 CE is the traditional date for Pachacuti's succession. 1533 CE is the year Atahualpa was killed. Earlier Andean states, including Wari and Tiwanaku, are outside this item on purpose.",
-                    perspective="An Andean empire. The 1533 edge is a Spanish political marker, not the end of Andean society.",
+                    "https://www.britannica.com/topic/Inca",
+                    "An Andean empire. The 1533 edge is a Spanish political marker, not the end of Andean society.",
                 ),
             ),
             perspective_notes="Do not let this short imperial span stand in for the Andes. The ±10 years is the argument about the traditional start, not about 1533.",
@@ -743,7 +755,8 @@ def build_catalog() -> Catalog:
                 src(
                     "Conventional economic periodization",
                     "1760–1840 CE is a classroom window for the first industrial takeoff in Britain. Other regions industrialize on other clocks, and hand production does not stop in 1840.",
-                    perspective="A northwestern European story that is often told as if it were the modern world arriving everywhere.",
+                    "https://www.britannica.com/event/Industrial-Revolution",
+                    "A northwestern European story that is often told as if it were the modern world arriving everywhere.",
                 ),
             ),
             perspective_notes="The ±20 years marks the argument over when to start the window. Do not narrate it as the year the past ended.",
@@ -824,7 +837,8 @@ def build_catalog() -> Catalog:
                 src(
                     "Teaching mark for cosmic dawn",
                     "The 200-million-year offset from the Planck 2018 age is a round center for a wide theoretical window. It is not a detection of one star.",
-                    perspective="A cosmological model mark. Surveys of early galaxies keep moving the observational edge.",
+                    "https://science.nasa.gov/universe/overview/",
+                    "A cosmological model mark. Surveys of early galaxies keep moving the observational edge.",
                 ),
             ),
             perspective_notes="Speak the 100-million-year half-width. Do not narrate a first sunrise.",
@@ -848,6 +862,7 @@ def build_catalog() -> Catalog:
                 src(
                     "Conventional CAI age",
                     "Meteoritic calcium–aluminium-rich inclusions are commonly dated near 4.567 Ga. Individual grains differ at the sub-million-year level; the uncertainty here covers that spread.",
+                    "https://www.science.org/doi/10.1126/science.1226919",
                 ),
             ),
             perspective_notes="A consensus anchor for teaching. Finer meteorite chronology is tighter than this half-width and is not what the mark should claim.",
@@ -873,6 +888,7 @@ def build_catalog() -> Catalog:
                 src(
                     "Age of the Earth",
                     "The widely used planetary age 4.54 ± 0.05 Ga. Accretion was a process, not a birthday.",
+                    "https://pubs.usgs.gov/gip/geotime/age.html",
                 ),
             ),
             aliases=("accretion of Earth",),
@@ -945,7 +961,8 @@ def build_catalog() -> Catalog:
                 src(
                     "Conventional historical marker",
                     "1492 CE is 508 years before 2000 CE. The year is the first Columbus landing, used here only as the familiar edge of a longer exchange of people, crops, animals, and disease.",
-                    perspective="A European voyage. American polities in this seed — Olmec, Cahokia, Inca — are not footnotes to it.",
+                    "https://www.britannica.com/event/Columbian-exchange",
+                    "A European voyage. American polities in this seed — Olmec, Cahokia, Inca — are not footnotes to it.",
                 ),
             ),
             perspective_notes="Do not narrate 1492 as the beginning of the Americas. The uncertainty of one year is about the marker, not about the centuries of exchange after it.",
@@ -969,7 +986,8 @@ def build_catalog() -> Catalog:
                 src(
                     "Conventional historical marker",
                     "1945 CE is 55 years before 2000 CE. The European instrument of surrender and the Pacific surrender are months apart, so the mark is the year, not a day.",
-                    perspective="A global war fought in Asia, the Pacific, Africa, and Europe. Not a European epilogue.",
+                    "https://www.britannica.com/event/World-War-II",
+                    "A global war fought in Asia, the Pacific, Africa, and Europe. Not a European epilogue.",
                 ),
             ),
             perspective_notes="The ±1 year covers the gap between theaters. Do not place the whole war in one capital.",
@@ -1056,9 +1074,16 @@ def build_catalog() -> Catalog:
             ),
         ),
     )
+    from open_epoch_api.seed_balanced import (
+        extra_comparisons,
+        extra_events,
+        extra_periods,
+        extra_presets,
+    )
+
     return Catalog(
-        periods=periods,
-        events=events,
-        presets=presets,
-        comparisons=comparisons,
+        periods=periods + extra_periods(),
+        events=events + extra_events(),
+        presets=presets + extra_presets(),
+        comparisons=comparisons + extra_comparisons(),
     )

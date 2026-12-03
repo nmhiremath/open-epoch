@@ -32,12 +32,16 @@ python3 -m uvicorn open_epoch_api.main:app --reload --port 8000
 
 `presets` and `comparisons` are the curated reads. `scaleMode` defaults to `LOG`.
 
-The seed is idempotent. Running it twice updates the same slugs and does not add rows. It loads 25 periods and 9 events (34 anchors) from 13.787 billion years before 2000 CE to the present, 4 presets, and 2 comparisons:
+The seed is idempotent. Running it twice updates the same slugs and does not add rows. It loads 107 periods and 29 events (136 anchors) from 13.787 billion years before 2000 CE to the present, 7 presets, and 4 comparisons:
 
 - Stegosaurus to *T. rex* (80 million years) against *T. rex* to the year 2000 (66 million years).
 - The non-avian dinosaur span against the 502-year Western Roman Empire.
+- Cleopatra's death closer to the Apollo 11 landing than to the Great Pyramid.
+- The Uruk period (900 years) and the Mature Indus cities (700 years) each outlast the industrial era up to 2000 (240 years).
 
-Anchors cover the cosmos, the ICS eons, dinosaurs, and states in Northeast Africa, the Horn, West Africa, South Asia, East Asia, the Mediterranean, Mesoamerica, the Andes, and North America, plus a short modern set. Emptiness between them is intentional.
+Presets cover the cosmic log view, Earth in deep time, dinosaurs and empires, ancient civilizations across regions, the Holocene, the classical states, and the modern era. Anchors keep the ICS eon–era–period–epoch ranks, the big five extinctions, and human history across South Asia, East Asia, the Middle East and North Africa, Sub-Saharan Africa, Europe, the Americas, and Oceania. Bronze and iron ages are regional. They are not one global tree.
+
+`python3 apps/api/scripts/audit_seed.py` (from the repo root) checks every row and the generated scenes against EpochSpec v1, rejects duplicate slugs or titles, and exits non-zero if a deep-time era or one of those seven regions falls below its minimum, or if Europe/Western entries exceed 30 percent of the regionally assigned human-history rows.
 
 ## What `scene` keeps
 
@@ -69,6 +73,7 @@ python3 -m pytest
 The fixture creates that database if the role can, drops and recreates `public`, runs `alembic upgrade head`, and seeds. Set `TEST_DATABASE_URL` to any other Postgres URL when peer auth is not how your machine is set up. The suite does not read a password out of a committed file.
 
 ```bash
+python3 apps/api/scripts/audit_seed.py      # from the repo root; no database required
 python3 packages/spec/scripts/validate.py   # from the repo root; unchanged by this app
 ```
 
