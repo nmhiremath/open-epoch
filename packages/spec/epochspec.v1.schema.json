@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nmhiremath/open-epoch/blob/main/packages/spec/epochspec.v1.schema.json",
+  "title": "SceneSpec",
+  "description": "EpochSpec v1 scene. Time is a float64 count of years before 2000 CE (b2k): larger start_bp is earlier, 0 is the start of 2000 CE, and values after that year are negative. This file is the contract of record. TypeScript types and Pydantic models must match it field for field. Hex colors are not part of the contract; track.color_token is a key into tokens.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "viewport", "tracks", "items", "overlays", "suggestions", "meta"],
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "years": {
+      "type": "number",
+      "description": "IEEE-754 binary64 years before 2000 CE. Not a JavaScript Date, and not radiocarbon BP (1950)."
+    },
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_bp", "end_bp", "scale_mode"],
+      "description": "Visible window. start_bp is the earlier edge and must be greater than end_bp. focus_bp, when set, lies inside the window, inclusive.",
+      "properties": {
+        "start_bp": { "$ref": "#/$defs/years" },
+        "end_bp": { "$ref": "#/$defs/years" },
+        "scale_mode": {
+          "enum": ["linear", "log"],
+          "description": "linear preserves duration as length. log keeps multiple orders of magnitude on one axis."
+        },
+        "focus_bp": { "$ref": "#/$defs/years" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "minLength": 1 },
+        "citation": { "type": "string", "minLength": 1 },
+        "perspective": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Whose account this source is, when that changes how the item should be read."
+        }
+      }
+    },
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "color_token", "order"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "label": { "type": "string", "minLength": 1 },
+        "color_token": {
+          "$ref": "#/$defs/slug",
+          "description": "Key in tokens.json color.track. The scene never carries a hex."
+        },
+        "order": { "type": "integer", "minimum": 0 },
+        "pack_id": { "$ref": "#/$defs/slug" },
+        "system": { "type": "string", "minLength": 1 },
+        "spatial_scope": { "type": "string", "minLength": 1 }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "track_id",
+        "title",
+        "summary",
+        "start_bp",
+        "end_bp",
+        "precision",
+        "uncertainty_years",
+        "system",
+        "spatial_scope",
+        "scale_level",
+        "pack_ids",
+        "significance_tier",
+        "status"
+      ],
+      "description": "A period (start_bp > end_bp) or an event (a point when the bounds are equal, or a short interval). uncertainty_years is the half-width, in years, of the less precise bound. It is not a second duration. When one bound is a convention, such as end_bp 0 for something still underway at 2000 CE, say so in perspective_notes. parent_id, pack_ids, system, and spatial_scope are a faceted hierarchy in the manner of PeriodO: facets are not one global tree.",
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "kind": { "enum": ["period", "event"] },
+        "track_id": { "$ref": "#/$defs/slug" },
+        "title": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "start_bp": { "$ref": "#/$defs/years" },
+        "end_bp": { "$ref": "#/$defs/years" },
+        "precision": {
+          "enum": ["ga", "ma", "ka", "century", "year", "day"],
+          "description": "The coarsest unit at which the bounds should be spoken and labeled."
+        },
+        "uncertainty_years": { "type": "number", "minimum": 0 },
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Chronological system, for example cosmological, planetary, geologic, biological, or historical. Open vocabulary."
+        },
+        "spatial_scope": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Where the item applies. Open vocabulary. Do not force regional histories onto one global parent."
+        },
+        "parent_id": { "$ref": "#/$defs/slug" },
+        "scale_level": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Semantic zoom rank. 0 is the coarsest (cosmic). Larger ranks are finer and appear as the viewport narrows."
+        },
+        "pack_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/slug" }
+        },
+        "significance_tier": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "1 is a landmark and survives wide viewports. 5 is peripheral and drops first."
+        },
+        "min_span_bp": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Client LOD. Fade the item when the viewport span (start_bp - end_bp) is narrower than this. Omit for no lower limit."
+        },
+        "max_span_bp": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Client LOD. Fade the item when the viewport span is wider than this. Omit for no upper limit."
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/source" }
+        },
+        "perspective_notes": { "type": "string", "minLength": 1 },
+        "aliases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "status": {
+          "enum": ["canonical", "staged"],
+          "description": "staged is the quarantine gate. Model output defaults here and is not narration-safe until a person promotes it."
+        }
+      }
+    },
+    "overlaySpan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_bp", "end_bp"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "start_bp": { "$ref": "#/$defs/years" },
+        "end_bp": { "$ref": "#/$defs/years" },
+        "item_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/slug" }
+        }
+      }
+    },
+    "overlay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "label", "spans"],
+      "description": "A bracket marks one span. A comparison holds two or more spans so their durations can be read against each other.",
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "kind": { "enum": ["bracket", "comparison"] },
+        "label": { "type": "string", "minLength": 1 },
+        "note": { "type": "string", "minLength": 1 },
+        "spans": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/overlaySpan" }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["kind"],
+            "properties": { "kind": { "const": "comparison" } }
+          },
+          "then": {
+            "properties": { "spans": { "minItems": 2 } }
+          }
+        },
+        {
+          "if": {
+            "required": ["kind"],
+            "properties": { "kind": { "const": "bracket" } }
+          },
+          "then": {
+            "properties": { "spans": { "maxItems": 1 } }
+          }
+        }
+      ]
+    },
+    "suggestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "prompt"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "kind": { "enum": ["question", "timeline"] },
+        "prompt": { "type": "string", "minLength": 1 },
+        "viewport": { "$ref": "#/$defs/viewport" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["kind"],
+            "properties": { "kind": { "const": "timeline" } }
+          },
+          "then": { "required": ["viewport"] }
+        }
+      ]
+    }
+  },
+  "properties": {
+    "version": { "const": "1.0" },
+    "viewport": { "$ref": "#/$defs/viewport" },
+    "tracks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/track" }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/item" }
+    },
+    "overlays": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/overlay" }
+    },
+    "suggestions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/suggestion" }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generated_at", "scale_units"],
+      "properties": {
+        "query": { "type": "string", "minLength": 1 },
+        "generated_at": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ISO 8601 timestamp for when this scene document was produced."
+        },
+        "scale_units": { "const": "years_before_2000ce" },
+        "bias_audit_notes": { "type": "string", "minLength": 1 },
+        "coverage_warning": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Set when the viewport is sparse or the seed cannot support the query. GraphQL may expose this as coverageWarning."
+        }
+      }
+    }
+  }
+}

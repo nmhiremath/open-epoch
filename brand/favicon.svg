@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-labelledby="faviconTitle">
+  <title id="faviconTitle">Open Epoch</title>
+  <rect width="32" height="32" rx="4" fill="#F3EEE4"/>
+  <path d="M6 22H26" stroke="#1C1915" stroke-width="1.25"/>
+  <path d="M11 22V17" stroke="#1C1915" stroke-width="1"/>
+  <path d="M16 22V10" stroke="#8C3A2F" stroke-width="1.5"/>
+  <circle cx="16" cy="10" r="1.75" fill="#8C3A2F"/>
+  <path d="M21 22V17" stroke="#1C1915" stroke-width="1"/>
+</svg>

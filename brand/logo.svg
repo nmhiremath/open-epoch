@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 32" fill="none" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">Open Epoch</title>
+  <path d="M4 23H76" stroke="#1C1915" stroke-width="1"/>
+  <path d="M16 23V16" stroke="#1C1915" stroke-width="1"/>
+  <path d="M40 23V8" stroke="#8C3A2F" stroke-width="1.5"/>
+  <circle cx="40" cy="8" r="2.25" fill="#8C3A2F"/>
+  <path d="M64 23V16" stroke="#1C1915" stroke-width="1"/>
+</svg>

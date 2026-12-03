@@ -1,0 +1,22 @@
+name: epochspec
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Contract check for the foundation. Web, API, and golden-question jobs
+# arrive with issue #6 as .github/workflows/ci.yml. This workflow stays
+# the one that proves EpochSpec fixtures and brand tokens.
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install contract validators
+        run: python -m pip install "pydantic>=2" "jsonschema>=4"
+      - name: Validate EpochSpec fixtures and brand tokens
+        run: python packages/spec/scripts/validate.py
