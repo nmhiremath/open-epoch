@@ -87,3 +87,61 @@ export function formatSpan(spanYears: number): string {
   if (span >= 10) return `${trimNumber(span, 1)} years`;
   return `${trimNumber(span, 2)} years`;
 }
+
+function countWord(amount: string, singular: string, plural: string): string {
+  return `${amount} ${amount === "1" ? singular : plural}`;
+}
+
+/**
+ * Speak `uncertainty_years` at the item's precision. This is a half-width,
+ * not a position on the clock, so year-precision uses a count of years
+ * rather than a calendar date.
+ */
+export function formatUncertainty(years: number, precision: Precision): string {
+  const value = Math.abs(years);
+  if (precision === "ga" || precision === "ma" || precision === "ka") {
+    const scale = precision === "ga" ? 1e9 : precision === "ma" ? 1e6 : 1e3;
+    const unit = precision === "ga" ? "Ga" : precision === "ma" ? "Ma" : "ka";
+    const decimals = precision === "ka" ? 1 : 3;
+    return `${trimNumber(value / scale, decimals)} ${unit}`;
+  }
+  if (precision === "day") return countWord(trimNumber(value * 365.25, 0), "day", "days");
+  if (precision === "century") return countWord(trimNumber(value / 100, 1), "century", "centuries");
+  const digits = value >= 10 ? 0 : 1;
+  return countWord(trimNumber(value, digits), "year", "years");
+}
+
+export function formatItemRange(item: {
+  start_bp: number;
+  end_bp: number;
+  precision: Precision;
+}): string {
+  const start = formatBound(item.start_bp, item.precision);
+  if (item.start_bp === item.end_bp) return start;
+  return `${start} – ${formatBound(item.end_bp, item.precision)}`;
+}
+
+export interface UncertaintyParts {
+  lead: number;
+  core: number;
+  tail: number;
+}
+
+/**
+ * Shares of the uncertainty bar. A point is all whisker. A period that is
+ * still open at 2000 CE (`end_bp` 0) keeps the half-width on the start,
+ * matching the mark drawn on the canvas.
+ */
+export function uncertaintyParts(item: {
+  start_bp: number;
+  end_bp: number;
+  uncertainty_years: number;
+}): UncertaintyParts {
+  const point = item.start_bp === item.end_bp;
+  const lead = Math.max(item.uncertainty_years, 0);
+  const tail = point || item.end_bp !== 0 ? lead : 0;
+  const core = point ? 0 : Math.max(item.start_bp - item.end_bp, 0);
+  const total = lead + core + tail;
+  if (total <= 0) return { lead: 0, core: 1, tail: 0 };
+  return { lead: lead / total, core: core / total, tail: tail / total };
+}

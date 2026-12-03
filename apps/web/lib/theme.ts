@@ -33,9 +33,20 @@ export function colorVariables(): Record<string, string> {
   for (const [name, value] of Object.entries(surface)) {
     style[`--${name}`] = value.hex;
   }
+  for (const [name, value] of Object.entries(trackTokens)) {
+    style[`--track-${name}`] = value.hex;
+  }
   style["--radius-frame"] = `${radius.frame}px`;
   style["--radius-hairline"] = `${radius.hairline}px`;
   return style;
+}
+
+/** A CSS variable for a track token. Unknown tokens fall back to graphite. */
+export function trackCssVar(token: string): string {
+  if (Object.prototype.hasOwnProperty.call(trackTokens, token)) {
+    return `var(--track-${token})`;
+  }
+  return "var(--graphite)";
 }
 
 export function withAlpha(hex: string, alpha: number): string {

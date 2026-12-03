@@ -2,7 +2,15 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
-import { formatBound, formatCalendarBp, formatSpan, formatWindowEdge } from "../lib/format";
+import {
+  formatBound,
+  formatCalendarBp,
+  formatItemRange,
+  formatSpan,
+  formatUncertainty,
+  formatWindowEdge,
+  uncertaintyParts,
+} from "../lib/format";
 import { normalizeScene } from "../lib/scene-normalize";
 
 describe("calendar clock", () => {
@@ -22,6 +30,36 @@ describe("calendar clock", () => {
     assert.equal(formatBound(315_000, "ka"), "315 ka");
     assert.equal(formatBound(0, "ma"), "present");
     assert.equal(formatBound(1524, "year"), "476 CE");
+  });
+
+  it("speaks uncertainty as a half-width at the item precision", () => {
+    assert.equal(formatUncertainty(20_000_000, "ga"), "0.02 Ga");
+    assert.equal(formatUncertainty(600_000, "ma"), "0.6 Ma");
+    assert.equal(formatUncertainty(34_000, "ka"), "34 ka");
+    assert.equal(formatUncertainty(20, "year"), "20 years");
+    assert.equal(formatUncertainty(1, "year"), "1 year");
+    assert.equal(formatUncertainty(200, "century"), "2 centuries");
+    assert.equal(
+      formatItemRange({ start_bp: 538_800_000, end_bp: 0, precision: "ma" }),
+      "538.8 Ma – present",
+    );
+    assert.equal(
+      formatItemRange({ start_bp: 13_787_000_000, end_bp: 13_787_000_000, precision: "ga" }),
+      "13.787 Ga",
+    );
+  });
+
+  it("puts an open end's uncertainty on the start only", () => {
+    const open = uncertaintyParts({ start_bp: 315_000, end_bp: 0, uncertainty_years: 34_000 });
+    assert.equal(open.tail, 0);
+    assert.ok(open.lead > 0 && open.core > open.lead);
+    const point = uncertaintyParts({
+      start_bp: 4_540_000_000,
+      end_bp: 4_540_000_000,
+      uncertainty_years: 50_000_000,
+    });
+    assert.equal(point.core, 0);
+    assert.equal(point.lead, point.tail);
   });
 
   it("formats the readout in the unit of the span", () => {
