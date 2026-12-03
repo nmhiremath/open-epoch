@@ -2,33 +2,26 @@
 
 import { recolorMark } from "../lib/theme";
 
-export interface PresetButton {
-  id: string;
-  label: string;
-}
-
 interface TopBarProps {
   logoSvg: string;
   name: string;
   tagline: string;
-  presets: readonly PresetButton[];
-  activePreset: string;
   scaleMode: "linear" | "log";
   readout: string;
-  onPreset: (id: string) => void;
+  copied: boolean;
   onScale: (mode: "linear" | "log") => void;
+  onCopy: () => void;
 }
 
 export function TopBar({
   logoSvg,
   name,
   tagline,
-  presets,
-  activePreset,
   scaleMode,
   readout,
-  onPreset,
+  copied,
   onScale,
+  onCopy,
 }: TopBarProps) {
   return (
     <header className="topbar">
@@ -60,18 +53,15 @@ export function TopBar({
             Linear
           </button>
         </div>
-        <div className="presets" role="group" aria-label="Scenes">
-          {presets.map((preset) => (
-            <button
-              key={preset.id}
-              type="button"
-              aria-pressed={preset.id === activePreset}
-              onClick={() => onPreset(preset.id)}
-            >
-              {preset.label}
-            </button>
-          ))}
-        </div>
+        <button
+          type="button"
+          className="copy-link"
+          data-copied={copied ? "true" : "false"}
+          aria-live="polite"
+          onClick={onCopy}
+        >
+          {copied ? "Copied" : "Copy link"}
+        </button>
         <p className="readout" aria-live="polite">
           {readout}
         </p>

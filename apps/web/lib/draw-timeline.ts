@@ -1,5 +1,6 @@
 import type { Camera } from "./camera";
 import type { SceneItem, SceneSpec } from "./epochspec";
+import type { HitTarget } from "./hit-test";
 import { lodOpacity, packIntervals, resolveLabelOpacity, type LabelBox } from "./lod";
 import { buildRuler } from "./ruler";
 import { projectBp } from "./scale";
@@ -35,6 +36,7 @@ export interface PlotFrame {
   plotWidth: number;
   plotTop: number;
   plotHeight: number;
+  hits: HitTarget[];
 }
 
 interface TrackBox {
@@ -89,6 +91,7 @@ export function drawTimeline(
   const plotLeft = GUTTER;
   const plotWidth = Math.max(1, width - plotLeft);
   const span = camera.startBp - camera.endBp;
+  const hits: HitTarget[] = [];
 
   const tracks = [...scene.tracks].sort((a, b) => a.order - b.order);
   const itemsByTrack = new Map<string, SceneItem[]>();
@@ -242,6 +245,15 @@ export function drawTimeline(
       const markWidth = Math.max(markRight - markLeft, 1);
       if (entry.item.kind === "event") {
         const x = clamp(entry.x0, 0, plotWidth);
+        hits.push({
+          id: entry.item.id,
+          kind: "event",
+          x: plotLeft + x - 12,
+          y: laneTop + 4,
+          width: 24,
+          height: LANE_HEIGHT,
+          priority: entry.item.significance_tier,
+        });
         ctx.strokeStyle = color.hex;
         ctx.lineWidth = 1.25;
         ctx.setLineDash(entry.item.status === "staged" ? [2, 3] : []);
@@ -255,6 +267,16 @@ export function drawTimeline(
         ctx.arc(x, laneTop + 18, 2.75, 0, Math.PI * 2);
         ctx.fill();
       } else if (markRight > markLeft) {
+        const hitWidth = Math.max(markWidth, 14);
+        hits.push({
+          id: entry.item.id,
+          kind: "period",
+          x: plotLeft + markLeft + markWidth / 2 - hitWidth / 2,
+          y: barY - 10,
+          width: hitWidth,
+          height: BAR_HEIGHT + 20,
+          priority: entry.item.significance_tier,
+        });
         ctx.fillStyle = entry.item.status === "staged" ? withAlpha(color.hex, 0.2) : color.hex;
         ctx.fillRect(markLeft, barY, markRight - markLeft, BAR_HEIGHT);
         if (entry.item.status === "staged") {
@@ -283,6 +305,15 @@ export function drawTimeline(
         opacity: entry.opacity,
       });
       labelText.set(entry.item.id, { text: title, x: labelX, y: labelY + 12, font: fonts.body });
+      hits.push({
+        id: entry.item.id,
+        kind: entry.item.kind,
+        x: plotLeft + labelX,
+        y: labelY,
+        width: Math.max(titleWidth, 1),
+        height: 16,
+        priority: entry.item.significance_tier,
+      });
     }
   }
 
@@ -323,7 +354,7 @@ export function drawTimeline(
     ctx.fillText(box.label, 40, mid);
   }
 
-  return { plotLeft, plotWidth, plotTop, plotHeight };
+  return { plotLeft, plotWidth, plotTop, plotHeight, hits };
 }
 
 function drawRuler(

@@ -3,24 +3,26 @@ import dinosaursFixture from "../../../packages/spec/fixtures/dinosaurs-vs-roman
 
 import type { Camera } from "./camera";
 import type { SceneSpec } from "./epochspec";
+import {
+  buildFixtureCatalog,
+  mergeCatalog,
+  normalizeCatalog,
+  type ExploreCatalog,
+} from "./explore-catalog";
+import { mergeScenes, type MergedAtlas } from "./merge-scenes";
 import { normalizeScene, tierCeiling } from "./scene-normalize";
 
 /**
- * Preset buttons load these two golden scenes. Labels live next to the
- * fixture ids, not in the canvas components. The components render the
- * list they are given.
+ * The two golden scenes. The atlas merges them when the API is quiet.
+ * Labels for the explore panel live in `explore-catalog`, derived from
+ * these documents, not in the canvas components.
  */
-export const presets = [
-  { id: "big-bang-to-present", label: "Big Bang to Present" },
-  { id: "dinosaurs-vs-roman-empire", label: "Dinosaurs vs. Roman Empire" },
-] as const;
-
-export type PresetId = (typeof presets)[number]["id"];
-
-const FIXTURES: Record<PresetId, SceneSpec> = {
+const FIXTURES = {
   "big-bang-to-present": requireScene(bigBangFixture),
   "dinosaurs-vs-roman-empire": requireScene(dinosaursFixture),
-};
+} as const;
+
+export type FixtureId = keyof typeof FIXTURES;
 
 function requireScene(value: unknown): SceneSpec {
   const scene = normalizeScene(value);
@@ -30,97 +32,65 @@ function requireScene(value: unknown): SceneSpec {
   return scene;
 }
 
-export function fixtureScene(id: PresetId): SceneSpec {
+export function fixtureScene(id: FixtureId): SceneSpec {
   return FIXTURES[id];
 }
 
-export function isPresetId(value: string): value is PresetId {
-  return Object.prototype.hasOwnProperty.call(FIXTURES, value);
+let cachedMerged: MergedAtlas | null = null;
+let cachedCatalog: ExploreCatalog | null = null;
+
+export function mergedFixture(): MergedAtlas {
+  if (!cachedMerged) {
+    cachedMerged = mergeScenes(
+      fixtureScene("big-bang-to-present"),
+      fixtureScene("dinosaurs-vs-roman-empire"),
+    );
+  }
+  return cachedMerged;
+}
+
+export function fixtureCatalog(): ExploreCatalog {
+  if (!cachedCatalog) {
+    cachedCatalog = buildFixtureCatalog(
+      fixtureScene("big-bang-to-present"),
+      fixtureScene("dinosaurs-vs-roman-empire"),
+    );
+  }
+  return cachedCatalog;
 }
 
 /**
- * Issue #2 serves this query at `${NEXT_PUBLIC_API_URL}/graphql`.
- * Enum members follow the issue text (`LOG` / `LINEAR`). Field names are
- * camelCase. The normalizer also accepts the snake_case document, so a
- * scalar JSON scene still loads.
+ * `scene` is the EpochSpec document itself (a JSON scalar, snake_case).
+ * Arguments are camelCase. `packs` is omitted from the filter by sending
+ * null — an empty list would ask the API to keep nothing.
  */
-const SCENE_QUERY = /* GraphQL */ `
-  query Scene($startBp: Float!, $endBp: Float!, $scaleMode: ScaleMode!) {
-    scene(startBp: $startBp, endBp: $endBp, scaleMode: $scaleMode) {
-      version
-      viewport {
+export const SCENE_QUERY = /* GraphQL */ `
+  query Scene($startBp: Float!, $endBp: Float!, $scaleMode: ScaleMode!, $packs: [String!]) {
+    scene(startBp: $startBp, endBp: $endBp, scaleMode: $scaleMode, packs: $packs)
+  }
+`;
+
+export const CATALOG_QUERY = /* GraphQL */ `
+  query Catalog {
+    presets {
+      id
+      title
+      summary
+      startBp
+      endBp
+      scaleMode
+      focusBp
+      packs
+    }
+    comparisons {
+      id
+      label
+      note
+      spans {
+        label
         startBp
         endBp
-        scaleMode
-        focusBp
-      }
-      tracks {
-        id
-        label
-        colorToken
-        order
-        packId
-        system
-        spatialScope
-      }
-      items {
-        id
-        kind
-        trackId
-        title
-        summary
-        startBp
-        endBp
-        precision
-        uncertaintyYears
-        system
-        spatialScope
-        parentId
-        scaleLevel
-        packIds
-        significanceTier
-        minSpanBp
-        maxSpanBp
-        status
-        perspectiveNotes
-        aliases
-        tags
-        sources {
-          title
-          url
-          citation
-          perspective
-        }
-      }
-      overlays {
-        id
-        kind
-        label
-        note
-        spans {
-          label
-          startBp
-          endBp
-          itemIds
-        }
-      }
-      suggestions {
-        id
-        kind
-        prompt
-        viewport {
-          startBp
-          endBp
-          scaleMode
-          focusBp
-        }
-      }
-      meta {
-        query
-        generatedAt
-        scaleUnits
-        biasAuditNotes
-        coverageWarning
+        itemIds
       }
     }
   }
@@ -139,13 +109,19 @@ export function apiBaseUrl(): string | null {
   return trimmed.length > 0 ? trimmed : null;
 }
 
-let apiDisabled = false;
+let sceneApiDisabled = false;
+let catalogApiDisabled = false;
 
 export function resetApiAvailability(): void {
-  apiDisabled = false;
+  sceneApiDisabled = false;
+  catalogApiDisabled = false;
 }
 
-async function fetchScene(camera: Camera, signal: AbortSignal): Promise<SceneSpec> {
+async function postGraphQL(
+  query: string,
+  variables: Record<string, unknown> | undefined,
+  signal: AbortSignal,
+): Promise<unknown> {
   const base = apiBaseUrl();
   if (!base) throw new Error("API URL is not configured.");
   const response = await fetch(graphqlEndpoint(base), {
@@ -154,23 +130,36 @@ async function fetchScene(camera: Camera, signal: AbortSignal): Promise<SceneSpe
       "content-type": "application/json",
       accept: "application/json",
     },
-    body: JSON.stringify({
-      query: SCENE_QUERY,
-      variables: {
-        startBp: camera.startBp,
-        endBp: camera.endBp,
-        scaleMode: camera.scaleMode === "log" ? "LOG" : "LINEAR",
-      },
-    }),
+    body: JSON.stringify(variables ? { query, variables } : { query }),
     signal,
   });
   if (!response.ok) {
-    throw new Error(`Scene request failed (${response.status}).`);
+    throw new Error(`GraphQL request failed (${response.status}).`);
   }
-  const payload: unknown = await response.json();
+  return response.json();
+}
+
+async function fetchScene(camera: Camera, packs: readonly string[], signal: AbortSignal): Promise<SceneSpec> {
+  const payload = await postGraphQL(
+    SCENE_QUERY,
+    {
+      startBp: camera.startBp,
+      endBp: camera.endBp,
+      scaleMode: camera.scaleMode === "log" ? "LOG" : "LINEAR",
+      packs: packs.length > 0 ? [...packs] : null,
+    },
+    signal,
+  );
   const scene = normalizeScene(payload);
   if (!scene) throw new Error("Scene response was not an EpochSpec document.");
   return scene;
+}
+
+async function fetchCatalog(signal: AbortSignal): Promise<ExploreCatalog> {
+  const payload = await postGraphQL(CATALOG_QUERY, undefined, signal);
+  const catalog = normalizeCatalog(payload);
+  if (!catalog) throw new Error("Catalog response had no presets.");
+  return catalog;
 }
 
 export interface LoadedScene {
@@ -179,23 +168,44 @@ export interface LoadedScene {
 }
 
 /**
- * Try the live scene, then the golden fixture. A failed API disables further
- * attempts for the page session so zooming stays on the fixture instead of
- * waiting on a dead host. The fixture still carries every item; client LOD
- * does the fading the server would have culled.
+ * Try the live scene, then the merged golden fixtures. A failed API
+ * disables further scene attempts for the page session so zooming stays
+ * on the fixture instead of waiting on a dead host.
  */
-export async function loadScene(id: PresetId, camera: Camera): Promise<LoadedScene> {
-  const fixture = fixtureScene(id);
-  if (!apiBaseUrl() || apiDisabled) return { scene: fixture, source: "fixture" };
+export async function loadScene(camera: Camera, packs: readonly string[] = []): Promise<LoadedScene> {
+  const fixture = mergedFixture().scene;
+  if (!apiBaseUrl() || sceneApiDisabled) return { scene: fixture, source: "fixture" };
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 800);
   try {
-    const scene = await fetchScene(camera, controller.signal);
+    const scene = await fetchScene(camera, packs, controller.signal);
     return { scene, source: "graphql" };
   } catch {
-    apiDisabled = true;
+    sceneApiDisabled = true;
     return { scene: fixture, source: "fixture" };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Live presets and comparisons when the API answers; otherwise the
+ * fixture catalog. A live list replaces shared ids and keeps fixture
+ * rows the seed does not have yet.
+ */
+export async function loadCatalog(): Promise<ExploreCatalog> {
+  const fixture = fixtureCatalog();
+  if (!apiBaseUrl() || catalogApiDisabled) return fixture;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 800);
+  try {
+    const remote = await fetchCatalog(controller.signal);
+    return mergeCatalog(fixture, remote);
+  } catch {
+    catalogApiDisabled = true;
+    return fixture;
   } finally {
     clearTimeout(timer);
   }
