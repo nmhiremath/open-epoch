@@ -1,0 +1,45 @@
+[project]
+name = "open-epoch-api"
+version = "0.1.0"
+description = "Open Epoch API. FastAPI, Strawberry GraphQL, and EpochSpec v1 scenes from Postgres."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "strawberry-graphql[fastapi]>=0.256",
+    "pydantic>=2",
+    "sqlalchemy[asyncio]>=2",
+    "asyncpg>=0.30",
+    "alembic>=1.14",
+    "jsonschema>=4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+open-epoch-seed = "open_epoch_api.seed:main"
+
+# EpochSpec is not on PyPI. Install the monorepo package first:
+#   python3 -m pip install -e ../../packages/spec/python
+# The API also adds packages/spec/python to sys.path when the import is missing
+# and OPEN_EPOCH_ROOT (or the checkout that contains tokens.json) is available.
+# Docker installs that tree before this package.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = [
+    "ignore:Using `httpx` with `starlette.testclient`:UserWarning",
+]
