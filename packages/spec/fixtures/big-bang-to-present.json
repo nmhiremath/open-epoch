@@ -1,0 +1,483 @@
+{
+  "version": "1.0",
+  "viewport": {
+    "start_bp": 14000000000,
+    "end_bp": 0,
+    "scale_mode": "log",
+    "focus_bp": 315000
+  },
+  "tracks": [
+    {
+      "id": "cosmos",
+      "label": "Cosmos",
+      "color_token": "indigo",
+      "order": 0,
+      "pack_id": "cosmic",
+      "system": "cosmological",
+      "spatial_scope": "observable universe"
+    },
+    {
+      "id": "earth",
+      "label": "Earth",
+      "color_token": "ochre",
+      "order": 1,
+      "pack_id": "earth-system",
+      "system": "geologic",
+      "spatial_scope": "Earth"
+    },
+    {
+      "id": "life",
+      "label": "Life",
+      "color_token": "sage",
+      "order": 2,
+      "pack_id": "life",
+      "system": "biological",
+      "spatial_scope": "Earth"
+    },
+    {
+      "id": "humanity",
+      "label": "Humanity",
+      "color_token": "terracotta",
+      "order": 3,
+      "pack_id": "human-history",
+      "system": "historical",
+      "spatial_scope": "multiple regions"
+    }
+  ],
+  "items": [
+    {
+      "id": "big-bang",
+      "kind": "event",
+      "track_id": "cosmos",
+      "title": "Age of the universe",
+      "summary": "Planck 2018 base-ΛCDM fit that includes baryon acoustic oscillations: 13.787 ± 0.020 billion years. This is a model age for the expansion, not a laboratory timestamp of an explosion.",
+      "start_bp": 13787000000,
+      "end_bp": 13787000000,
+      "precision": "ga",
+      "uncertainty_years": 20000000,
+      "system": "cosmological",
+      "spatial_scope": "observable universe",
+      "scale_level": 0,
+      "pack_ids": ["cosmic"],
+      "significance_tier": 1,
+      "min_span_bp": 100000000,
+      "max_span_bp": 20000000000,
+      "sources": [
+        {
+          "title": "Planck 2018 results. VI. Cosmological parameters",
+          "url": "https://arxiv.org/abs/1807.06209",
+          "citation": "Planck Collaboration 2018, Astronomy & Astrophysics 641, A6 (2020). Age 13.787 ± 0.020 Gyr is the TT,TE,EE+lowE+lensing+BAO column.",
+          "perspective": "One cosmological model. The same paper's Planck-only column is 13.797 ± 0.023 Gyr."
+        }
+      ],
+      "perspective_notes": "The local Hubble tension can move this age. Speak the uncertainty. Do not narrate 13.787 as an exact instant.",
+      "aliases": ["Big Bang", "age of the universe"],
+      "tags": ["cosmology", "anchor"],
+      "status": "canonical"
+    },
+    {
+      "id": "last-scattering",
+      "kind": "event",
+      "track_id": "cosmos",
+      "title": "Last scattering",
+      "summary": "The cosmic microwave background formed about 380,000 years after the Big Bang, when the universe became transparent. The absolute date inherits the uncertainty on the age of the universe.",
+      "start_bp": 13786620000,
+      "end_bp": 13786620000,
+      "precision": "ga",
+      "uncertainty_years": 20000000,
+      "system": "cosmological",
+      "spatial_scope": "observable universe",
+      "parent_id": "big-bang",
+      "scale_level": 1,
+      "pack_ids": ["cosmic"],
+      "significance_tier": 2,
+      "sources": [
+        {
+          "title": "Planck 2018 results. VI. Cosmological parameters",
+          "url": "https://arxiv.org/abs/1807.06209",
+          "citation": "Planck Collaboration 2018. The paper describes the last-scattering surface at about 380,000 years after the Big Bang."
+        }
+      ],
+      "aliases": ["cosmic microwave background", "recombination"],
+      "tags": ["cosmology"],
+      "status": "canonical"
+    },
+    {
+      "id": "solar-system-forms",
+      "kind": "event",
+      "track_id": "earth",
+      "title": "Oldest Solar System solids",
+      "summary": "Calcium–aluminium-rich inclusions, the oldest dated solids in the Solar System, cluster near 4.567 billion years. This anchor marks the start of the solid record, not a single grain.",
+      "start_bp": 4567000000,
+      "end_bp": 4567000000,
+      "precision": "ga",
+      "uncertainty_years": 2000000,
+      "system": "planetary",
+      "spatial_scope": "Solar System",
+      "scale_level": 1,
+      "pack_ids": ["earth-system"],
+      "significance_tier": 2,
+      "sources": [
+        {
+          "title": "Conventional CAI age",
+          "citation": "Meteoritic calcium–aluminium-rich inclusions are commonly dated near 4.567 Ga. Individual grains differ at the sub-million-year level; the uncertainty here covers that spread."
+        }
+      ],
+      "perspective_notes": "A consensus anchor for teaching. Finer meteorite chronology is tighter than this half-width and is not what the mark should claim.",
+      "aliases": ["formation of the Solar System"],
+      "tags": ["planetary"],
+      "status": "canonical"
+    },
+    {
+      "id": "earth-forms",
+      "kind": "event",
+      "track_id": "earth",
+      "title": "Earth forms",
+      "summary": "Conventional age of the Earth, 4.54 ± 0.05 billion years, from the oldest terrestrial minerals and meteoritic material.",
+      "start_bp": 4540000000,
+      "end_bp": 4540000000,
+      "precision": "ga",
+      "uncertainty_years": 50000000,
+      "system": "planetary",
+      "spatial_scope": "Earth",
+      "parent_id": "solar-system-forms",
+      "scale_level": 2,
+      "pack_ids": ["earth-system"],
+      "significance_tier": 1,
+      "sources": [
+        {
+          "title": "Age of the Earth",
+          "citation": "The widely used planetary age 4.54 ± 0.05 Ga. Accretion was a process, not a birthday."
+        }
+      ],
+      "aliases": ["accretion of Earth"],
+      "tags": ["planetary", "anchor"],
+      "status": "canonical"
+    },
+    {
+      "id": "great-oxidation",
+      "kind": "period",
+      "track_id": "earth",
+      "title": "Great Oxidation",
+      "summary": "Teaching envelope for the Great Oxidation Event, when oxygen became a lasting part of the atmosphere. The shift took hundreds of millions of years and did not happen everywhere at once.",
+      "start_bp": 2450000000,
+      "end_bp": 2050000000,
+      "precision": "ga",
+      "uncertainty_years": 100000000,
+      "system": "geologic",
+      "spatial_scope": "Earth",
+      "scale_level": 3,
+      "pack_ids": ["earth-system"],
+      "significance_tier": 2,
+      "sources": [
+        {
+          "title": "Great Oxidation Event (teaching envelope)",
+          "citation": "A multi-step rise in atmospheric oxygen centered roughly 2.4–2.1 Ga. The bounds are an envelope, not a ratified GSSP pair."
+        }
+      ],
+      "perspective_notes": "Proxy records disagree on the steps. Narrate a long change, not a switch thrown in a single year.",
+      "tags": ["earth-system"],
+      "status": "canonical"
+    },
+    {
+      "id": "phanerozoic",
+      "kind": "period",
+      "track_id": "life",
+      "title": "Phanerozoic Eon",
+      "summary": "From the base of the Cambrian on the ICS chart (538.8 ± 0.6 Ma) to the model present. Hard-shelled animal fossils are common in this eon. It is not the beginning of life.",
+      "start_bp": 538800000,
+      "end_bp": 0,
+      "precision": "ma",
+      "uncertainty_years": 600000,
+      "system": "geologic",
+      "spatial_scope": "Earth",
+      "scale_level": 2,
+      "pack_ids": ["life"],
+      "significance_tier": 2,
+      "sources": [
+        {
+          "title": "International Chronostratigraphic Chart",
+          "url": "https://stratigraphy.org/chart/",
+          "citation": "ICS chart v2026/06. Base of the Cambrian and of the Phanerozoic: 538.8 ± 0.6 Ma. The end is the present."
+        }
+      ],
+      "perspective_notes": "end_bp 0 means the eon is still open at 2000 CE. The uncertainty belongs to the Cambrian base, not to the present.",
+      "tags": ["geologic-time"],
+      "status": "canonical"
+    },
+    {
+      "id": "cambrian-radiation",
+      "kind": "period",
+      "track_id": "life",
+      "title": "Cambrian radiation",
+      "summary": "The early Cambrian interval in which animal body plans diversify in the fossil record. The close of this item, near 520 Ma, is a round teaching bound, not an ICS boundary.",
+      "start_bp": 538800000,
+      "end_bp": 520000000,
+      "precision": "ma",
+      "uncertainty_years": 1000000,
+      "system": "biological",
+      "spatial_scope": "Earth",
+      "parent_id": "phanerozoic",
+      "scale_level": 3,
+      "pack_ids": ["life"],
+      "significance_tier": 2,
+      "sources": [
+        {
+          "title": "International Chronostratigraphic Chart",
+          "url": "https://stratigraphy.org/chart/",
+          "citation": "Base of the Cambrian 538.8 ± 0.6 Ma (ICS chart v2026/06). The 520 Ma end is a teaching round number for the early radiation."
+        }
+      ],
+      "perspective_notes": "“Cambrian explosion” is a metaphor. Several animal lineages have earlier traces. Do not narrate this as the beginning of life.",
+      "aliases": ["Cambrian explosion"],
+      "tags": ["evolution"],
+      "status": "canonical"
+    },
+    {
+      "id": "end-permian",
+      "kind": "event",
+      "track_id": "life",
+      "title": "End-Permian extinction",
+      "summary": "The Permian–Triassic boundary on the ICS chart, 251.902 ± 0.024 Ma. The largest extinction in the animal fossil record.",
+      "start_bp": 251902000,
+      "end_bp": 251902000,
+      "precision": "ma",
+      "uncertainty_years": 24000,
+      "system": "biological",
+      "spatial_scope": "Earth",
+      "parent_id": "phanerozoic",
+      "scale_level": 3,
+      "pack_ids": ["life"],
+      "significance_tier": 2,
+      "sources": [
+        {
+          "title": "International Chronostratigraphic Chart",
+          "url": "https://stratigraphy.org/chart/",
+          "citation": "ICS chart v2026/06 prints the Permian–Triassic boundary at 251.902 ± 0.024 Ma."
+        }
+      ],
+      "tags": ["extinction"],
+      "status": "canonical"
+    },
+    {
+      "id": "kpg-extinction",
+      "kind": "event",
+      "track_id": "life",
+      "title": "Cretaceous–Paleogene extinction",
+      "summary": "The K–Pg boundary on the ICS chart, printed at 66.00 Ma. Non-avian dinosaurs end here. The uncertainty is a conservative 100,000 years around that printed age.",
+      "start_bp": 66000000,
+      "end_bp": 66000000,
+      "precision": "ma",
+      "uncertainty_years": 100000,
+      "system": "biological",
+      "spatial_scope": "Earth",
+      "parent_id": "phanerozoic",
+      "scale_level": 3,
+      "pack_ids": ["life"],
+      "significance_tier": 1,
+      "sources": [
+        {
+          "title": "International Chronostratigraphic Chart",
+          "url": "https://stratigraphy.org/chart/",
+          "citation": "ICS chart v2026/06 prints the base of the Paleogene, the K–Pg boundary, at 66.00 Ma."
+        }
+      ],
+      "aliases": ["K–Pg", "end-Cretaceous"],
+      "tags": ["extinction", "anchor"],
+      "status": "canonical"
+    },
+    {
+      "id": "homo-sapiens",
+      "kind": "period",
+      "track_id": "humanity",
+      "title": "Homo sapiens",
+      "summary": "Our species. The Jebel Irhoud fossils are dated to 315 ± 34 thousand years and read as early members of the H. sapiens clade, with the origin spread across Africa rather than pinned to one valley. The species is extant, so the later bound is the model present.",
+      "start_bp": 315000,
+      "end_bp": 0,
+      "precision": "ka",
+      "uncertainty_years": 34000,
+      "system": "biological",
+      "spatial_scope": "Africa",
+      "scale_level": 4,
+      "pack_ids": ["human-history"],
+      "significance_tier": 1,
+      "max_span_bp": 5000000,
+      "sources": [
+        {
+          "title": "New fossils from Jebel Irhoud, Morocco and the pan-African origin of Homo sapiens",
+          "url": "https://www.nature.com/articles/nature22336",
+          "citation": "Hublin et al. 2017, Nature 546, 289–292. Thermoluminescence age 315 ± 34 ka.",
+          "perspective": "One site in a pan-African argument, not a single birthplace."
+        }
+      ],
+      "perspective_notes": "The ±34,000 years is the origin date, not uncertainty about the year 2000. Do not narrate a first human outside Africa.",
+      "aliases": ["modern humans"],
+      "tags": ["human-origins", "anchor"],
+      "status": "canonical"
+    },
+    {
+      "id": "holocene",
+      "kind": "period",
+      "track_id": "earth",
+      "title": "Holocene Epoch",
+      "summary": "The current geologic epoch. The ICS chart places its base at 0.0117 Ma, which is 11,700 years before 2000 CE — the same zero this spec uses.",
+      "start_bp": 11700,
+      "end_bp": 0,
+      "precision": "ka",
+      "uncertainty_years": 100,
+      "system": "geologic",
+      "spatial_scope": "Earth",
+      "scale_level": 4,
+      "pack_ids": ["earth-system"],
+      "significance_tier": 2,
+      "max_span_bp": 2000000,
+      "sources": [
+        {
+          "title": "International Chronostratigraphic Chart",
+          "url": "https://stratigraphy.org/chart/",
+          "citation": "ICS chart v2026/06. Base of the Holocene: 0.0117 Ma (11,700 years before 2000 CE)."
+        }
+      ],
+      "perspective_notes": "end_bp 0 is the open top of the epoch. The ±100 years sits on the base.",
+      "tags": ["geologic-time"],
+      "status": "canonical"
+    },
+    {
+      "id": "cultivation-origins",
+      "kind": "period",
+      "track_id": "humanity",
+      "title": "Origins of cultivation",
+      "summary": "An envelope for independent origins of cultivation, including Southwest Asia, the Yangtze and Yellow basins, Mesoamerica, the Andes, New Guinea, and the African Sahel. Not one invention and not one region.",
+      "start_bp": 12000,
+      "end_bp": 4000,
+      "precision": "ka",
+      "uncertainty_years": 500,
+      "system": "historical",
+      "spatial_scope": "multiple regions",
+      "parent_id": "holocene",
+      "scale_level": 5,
+      "pack_ids": ["human-history"],
+      "significance_tier": 2,
+      "max_span_bp": 100000,
+      "min_span_bp": 500,
+      "sources": [
+        {
+          "title": "Multi-regional early cultivation",
+          "citation": "Comparative archaeological syntheses place independent cultivation in several regions across the early and middle Holocene. This item is that envelope, not a single site date."
+        }
+      ],
+      "perspective_notes": "Collapsing this into “the Neolithic in the Fertile Crescent” erases parallel histories.",
+      "aliases": ["origins of agriculture"],
+      "tags": ["agriculture"],
+      "status": "canonical"
+    },
+    {
+      "id": "early-scripts",
+      "kind": "period",
+      "track_id": "humanity",
+      "title": "Early writing systems",
+      "summary": "An envelope for writing systems arising in more than one place, from Mesopotamian and Egyptian scripts in the late fourth millennium BCE through early Chinese and Mesoamerican scripts. The span is the window in which those traditions appear, not the life of one script.",
+      "start_bp": 5399,
+      "end_bp": 1700,
+      "precision": "century",
+      "uncertainty_years": 200,
+      "system": "historical",
+      "spatial_scope": "multiple regions",
+      "parent_id": "holocene",
+      "scale_level": 5,
+      "pack_ids": ["human-history"],
+      "significance_tier": 3,
+      "max_span_bp": 20000,
+      "min_span_bp": 200,
+      "sources": [
+        {
+          "title": "Independent early scripts",
+          "citation": "Conventional appearances: Mesopotamian proto-cuneiform near 3400 BCE (5,399 years before 2000 CE), with Egyptian, Chinese, and Mesoamerican traditions later and not derived from one another in a single line. The later bound, near 300 CE, closes the envelope rather than dating one inscription."
+        }
+      ],
+      "perspective_notes": "Do not narrate writing as a single invention that diffused from one cradle to everyone else.",
+      "aliases": ["invention of writing"],
+      "tags": ["writing"],
+      "status": "canonical"
+    },
+    {
+      "id": "early-figurative-marks",
+      "kind": "period",
+      "track_id": "humanity",
+      "title": "Early figurative marks (unsettled)",
+      "summary": "Candidate ages for early figurative marks and ochre traditions. Reported sites and methods disagree by tens of millennia. This item stays staged so it cannot be spoken as a settled origin of art.",
+      "start_bp": 100000,
+      "end_bp": 40000,
+      "precision": "ka",
+      "uncertainty_years": 15000,
+      "system": "historical",
+      "spatial_scope": "multiple regions",
+      "scale_level": 5,
+      "pack_ids": ["human-history"],
+      "significance_tier": 4,
+      "max_span_bp": 500000,
+      "sources": [
+        {
+          "title": "Contested early mark-making",
+          "citation": "Published claims for early figurative imagery and pigment use currently span many regions and many millennia. No single site is adopted here."
+        }
+      ],
+      "perspective_notes": "Quarantine example. Do not name a winning region, and do not promote this row without a cited range.",
+      "tags": ["staged", "art"],
+      "status": "staged"
+    }
+  ],
+  "overlays": [
+    {
+      "id": "cosmic-slices",
+      "kind": "comparison",
+      "label": "Three slices of the same present",
+      "note": "The age of the universe in this scene is 13.787 billion years. The Phanerozoic, from 538.8 Ma to the present, is about 3.9 percent of that. Homo sapiens, from 315 ka, is about 0.002 percent. On a log axis all three are visible; on a linear axis the last two collapse to the right-hand edge.",
+      "spans": [
+        {
+          "label": "Age of the universe",
+          "start_bp": 13787000000,
+          "end_bp": 0,
+          "item_ids": ["big-bang"]
+        },
+        {
+          "label": "Phanerozoic Eon",
+          "start_bp": 538800000,
+          "end_bp": 0,
+          "item_ids": ["phanerozoic"]
+        },
+        {
+          "label": "Homo sapiens",
+          "start_bp": 315000,
+          "end_bp": 0,
+          "item_ids": ["homo-sapiens"]
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "where-is-the-phanerozoic",
+      "kind": "question",
+      "prompt": "Where does the whole Phanerozoic — every fossil animal with a shell, including us — sit inside the age of the universe?"
+    },
+    {
+      "id": "holocene-linear",
+      "kind": "timeline",
+      "prompt": "Switch to a linear view of the Holocene and read cultivation and writing as parallel regional histories, not as one march.",
+      "viewport": {
+        "start_bp": 12000,
+        "end_bp": 0,
+        "scale_mode": "linear",
+        "focus_bp": 5399
+      }
+    }
+  ],
+  "meta": {
+    "query": "Show deep time from the Big Bang to the present",
+    "generated_at": "2026-12-03T00:00:00Z",
+    "scale_units": "years_before_2000ce",
+    "bias_audit_notes": "Human items are envelopes across regions, not a Europe-first sequence. The staged art item must not be spoken as fact. Emptiness between anchors is the signal.",
+    "coverage_warning": "Anchor scene. Most of the axis is empty on purpose; do not paper over the gaps with unlabeled filler."
+  }
+}

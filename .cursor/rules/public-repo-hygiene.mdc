@@ -1,0 +1,13 @@
+---
+description: This repository is public. Never commit secrets or private notes.
+alwaysApply: true
+---
+
+# Public repository
+
+`open-epoch` is public. Treat every file as something a stranger will read.
+
+- Do not commit `.env` files, API keys, database passwords, access tokens, billing notes, or personal scratch notes.
+- `.env.example` contains placeholders only (`DATABASE_URL`, `NEXT_PUBLIC_API_URL`, `API_CORS_ORIGINS`, `LLM_API_KEY`).
+- `.gitignore` already excludes `.env*` except `.env.example`, dependency folders, build output, and editor caches. Do not weaken that.
+- If a task needs a credential, name the variable. Do not invent a value.

@@ -1,0 +1,282 @@
+{
+  "version": "1.0",
+  "viewport": {
+    "start_bp": 250000000,
+    "end_bp": 0,
+    "scale_mode": "linear",
+    "focus_bp": 67000000
+  },
+  "tracks": [
+    {
+      "id": "life",
+      "label": "Life",
+      "color_token": "sage",
+      "order": 0,
+      "pack_id": "dinosaurs",
+      "system": "biological",
+      "spatial_scope": "Earth"
+    },
+    {
+      "id": "boundaries",
+      "label": "Boundaries",
+      "color_token": "slate",
+      "order": 1,
+      "system": "geologic",
+      "spatial_scope": "Earth"
+    },
+    {
+      "id": "polities",
+      "label": "States",
+      "color_token": "terracotta",
+      "order": 2,
+      "pack_id": "classical-states",
+      "system": "historical",
+      "spatial_scope": "Afro-Eurasia"
+    }
+  ],
+  "items": [
+    {
+      "id": "non-avian-dinosaurs",
+      "kind": "period",
+      "track_id": "life",
+      "title": "Non-avian dinosaurs",
+      "summary": "From early unambiguous dinosaur skeletons in the Carnian, about 233.23 Ma in southern Brazil, to the K–Pg boundary at 66.00 Ma. Possible Middle Triassic precursors are disputed and are not included.",
+      "start_bp": 233230000,
+      "end_bp": 66000000,
+      "precision": "ma",
+      "uncertainty_years": 1000000,
+      "system": "biological",
+      "spatial_scope": "Earth",
+      "scale_level": 3,
+      "pack_ids": ["dinosaurs"],
+      "significance_tier": 1,
+      "sources": [
+        {
+          "title": "Dinosaur diversification linked with the Carnian Pluvial Episode",
+          "url": "https://www.nature.com/articles/s41467-018-03996-1",
+          "citation": "Benton, Bernardi, and Kinsella 2018, Nature Communications. Cites the Santa Maria Formation dinosaurs at 233.23 ± 0.73 Ma as part of the early skeletal record."
+        },
+        {
+          "title": "International Chronostratigraphic Chart",
+          "url": "https://stratigraphy.org/chart/",
+          "citation": "ICS chart v2026/06 prints the K–Pg boundary at 66.00 Ma, used here as the end of the non-avian dinosaurs."
+        }
+      ],
+      "perspective_notes": "The start is the early skeletal record, not a proof that nothing dinosaurian is older. The ±1 million years covers that caution; the K–Pg end is much tighter.",
+      "aliases": ["Age of Dinosaurs"],
+      "tags": ["dinosaurs", "anchor"],
+      "status": "canonical"
+    },
+    {
+      "id": "stegosaurus",
+      "kind": "period",
+      "track_id": "life",
+      "title": "Stegosaurus",
+      "summary": "Late Jurassic plated dinosaur. Museum ranges used here place the genus from 157 to 148 million years ago, in western North America.",
+      "start_bp": 157000000,
+      "end_bp": 148000000,
+      "precision": "ma",
+      "uncertainty_years": 1000000,
+      "system": "biological",
+      "spatial_scope": "western North America",
+      "parent_id": "non-avian-dinosaurs",
+      "scale_level": 5,
+      "pack_ids": ["dinosaurs"],
+      "significance_tier": 1,
+      "sources": [
+        {
+          "title": "Meet the Dinos of Deep Time",
+          "url": "https://www.smithsonianmag.com/smithsonian-institution/meet-toothy-spiky-scaly-stars-deep-time-180972271/",
+          "citation": "Smithsonian magazine, 2019, on the National Museum of Natural History Deep Time hall: Stegosaurus lived 157 to 148 million years ago.",
+          "perspective": "A museum teaching range, not a radiometric date on one skeleton."
+        }
+      ],
+      "perspective_notes": "Other catalogues use 155–145 Ma. The comparison below still holds on that range. Fossils are also reported from Portugal; this item keeps the western North American teaching range.",
+      "aliases": ["Stegosaurus stenops"],
+      "tags": ["dinosaurs", "jurassic"],
+      "status": "canonical"
+    },
+    {
+      "id": "tyrannosaurus-rex",
+      "kind": "period",
+      "track_id": "life",
+      "title": "Tyrannosaurus rex",
+      "summary": "Late Cretaceous predator of western North America, 68 to 66 million years ago, ending at the K–Pg boundary.",
+      "start_bp": 68000000,
+      "end_bp": 66000000,
+      "precision": "ma",
+      "uncertainty_years": 500000,
+      "system": "biological",
+      "spatial_scope": "western North America",
+      "parent_id": "non-avian-dinosaurs",
+      "scale_level": 5,
+      "pack_ids": ["dinosaurs"],
+      "significance_tier": 1,
+      "sources": [
+        {
+          "title": "Meet the Dinos of Deep Time",
+          "url": "https://www.smithsonianmag.com/smithsonian-institution/meet-toothy-spiky-scaly-stars-deep-time-180972271/",
+          "citation": "Smithsonian magazine, 2019: Tyrannosaurus rex lived 68 to 66 million years ago.",
+          "perspective": "A museum teaching range."
+        }
+      ],
+      "aliases": ["T. rex"],
+      "tags": ["dinosaurs", "cretaceous"],
+      "status": "canonical"
+    },
+    {
+      "id": "kpg-boundary",
+      "kind": "event",
+      "track_id": "boundaries",
+      "title": "K–Pg boundary",
+      "summary": "Cretaceous–Paleogene boundary on the ICS chart, 66.00 Ma. The later edge of T. rex and of the non-avian dinosaurs in this scene.",
+      "start_bp": 66000000,
+      "end_bp": 66000000,
+      "precision": "ma",
+      "uncertainty_years": 100000,
+      "system": "geologic",
+      "spatial_scope": "Earth",
+      "scale_level": 4,
+      "pack_ids": ["dinosaurs"],
+      "significance_tier": 1,
+      "sources": [
+        {
+          "title": "International Chronostratigraphic Chart",
+          "url": "https://stratigraphy.org/chart/",
+          "citation": "ICS chart v2026/06: base of the Paleogene at 66.00 Ma."
+        }
+      ],
+      "tags": ["extinction"],
+      "status": "canonical"
+    },
+    {
+      "id": "western-roman-empire",
+      "kind": "period",
+      "track_id": "polities",
+      "title": "Western Roman Empire",
+      "summary": "Conventional political span from the settlement of Augustus in 27 BCE to the deposition of Romulus Augustulus in 476 CE. On this clock that is 2,026 to 1,524 years before 2000 CE: 502 years.",
+      "start_bp": 2026,
+      "end_bp": 1524,
+      "precision": "year",
+      "uncertainty_years": 20,
+      "system": "historical",
+      "spatial_scope": "Mediterranean",
+      "scale_level": 5,
+      "pack_ids": ["classical-states"],
+      "significance_tier": 2,
+      "max_span_bp": 5000000,
+      "sources": [
+        {
+          "title": "Conventional political periodization",
+          "citation": "27 BCE is the year of Augustus's constitutional settlement; 476 CE is the deposition of the last western emperor. Conversion: a BCE year Y is 1999 + Y years before 2000 CE; a CE year Y is 2000 − Y.",
+          "perspective": "A classroom definition of one Mediterranean state. It is not the only polity of those centuries, and the eastern empire continued."
+        }
+      ],
+      "perspective_notes": "The ±20 years marks the argument over when “the Empire” begins (Actium in 31 BCE is another choice), not doubt about the arithmetic. Pair this with the Han dynasty before narrating “Rome versus the dinosaurs” as if Rome were the human present.",
+      "aliases": ["Roman Empire"],
+      "tags": ["rome", "classical"],
+      "status": "canonical"
+    },
+    {
+      "id": "han-dynasty",
+      "kind": "period",
+      "track_id": "polities",
+      "title": "Han dynasty",
+      "summary": "Western and Eastern Han treated as one teaching span, 202 BCE to 220 CE (2,201 to 1,780 years before 2000 CE). A contemporary of the Roman state, not a footnote to it.",
+      "start_bp": 2201,
+      "end_bp": 1780,
+      "precision": "year",
+      "uncertainty_years": 1,
+      "system": "historical",
+      "spatial_scope": "East Asia",
+      "scale_level": 5,
+      "pack_ids": ["classical-states"],
+      "significance_tier": 2,
+      "max_span_bp": 5000000,
+      "sources": [
+        {
+          "title": "Conventional political periodization",
+          "citation": "202 BCE to 220 CE, including the Wang Mang interval inside one teaching span. 202 BCE is 2,201 years before 2000 CE; 220 CE is 1,780 years before 2000 CE.",
+          "perspective": "A Chinese dynastic period. Shown here because it overlaps the Western Roman Empire and is erased by a Rome-only human track."
+        }
+      ],
+      "perspective_notes": "Splitting out Wang Mang (9–23 CE) changes the edges by years, not the comparison with deep time. Aksum and the Kushan Empire belong on this same line and are not drawn in this fixture.",
+      "aliases": ["Han"],
+      "tags": ["han", "classical"],
+      "status": "canonical"
+    }
+  ],
+  "overlays": [
+    {
+      "id": "stegosaurus-trex-rome",
+      "kind": "comparison",
+      "label": "Stegosaurus, T. rex, and us",
+      "note": "Using the bounds in this scene: 80 million years separate the end of Stegosaurus (148 Ma) from the start of T. rex (68 Ma). 66 million years separate the end of T. rex (66 Ma) from the year 2000. Midpoints give 85.5 million years against 67 million. Both readings put T. rex closer to us than to Stegosaurus. The Western Roman Empire lasts 502 years at the near edge of that second gap — about 1/130,000 of the years since T. rex.",
+      "spans": [
+        {
+          "label": "Stegosaurus to T. rex",
+          "start_bp": 148000000,
+          "end_bp": 68000000,
+          "item_ids": ["stegosaurus", "tyrannosaurus-rex"]
+        },
+        {
+          "label": "T. rex to the year 2000",
+          "start_bp": 66000000,
+          "end_bp": 0,
+          "item_ids": ["tyrannosaurus-rex"]
+        },
+        {
+          "label": "T. rex to the Western Roman Empire",
+          "start_bp": 66000000,
+          "end_bp": 2026,
+          "item_ids": ["tyrannosaurus-rex", "western-roman-empire"]
+        }
+      ]
+    },
+    {
+      "id": "dinosaur-span-vs-rome",
+      "kind": "comparison",
+      "label": "How long dinosaurs lasted, beside one empire",
+      "note": "Non-avian dinosaurs in this scene run from 233.23 Ma to 66.00 Ma: 167.23 million years. The Western Roman Empire runs 502 years. The dinosaur span is about 333,000 times longer. Linear scale is what makes the second bar a hairline; a log scale would hide the inequality.",
+      "spans": [
+        {
+          "label": "Non-avian dinosaurs",
+          "start_bp": 233230000,
+          "end_bp": 66000000,
+          "item_ids": ["non-avian-dinosaurs"]
+        },
+        {
+          "label": "Western Roman Empire",
+          "start_bp": 2026,
+          "end_bp": 1524,
+          "item_ids": ["western-roman-empire"]
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "which-gap-is-longer",
+      "kind": "question",
+      "prompt": "Which gap is longer: the years between Stegosaurus and T. rex, or the years between T. rex and you?"
+    },
+    {
+      "id": "rome-beside-han",
+      "kind": "timeline",
+      "prompt": "Open a linear view from 300 BCE to 500 CE and set the Western Roman Empire beside the Han dynasty. Then ask who else — Aksum, the Kushan Empire — belongs on that line.",
+      "viewport": {
+        "start_bp": 2299,
+        "end_bp": 1500,
+        "scale_mode": "linear",
+        "focus_bp": 1775
+      }
+    }
+  ],
+  "meta": {
+    "query": "Compare Stegosaurus, T. rex, and the Roman Empire",
+    "generated_at": "2026-12-03T00:00:00Z",
+    "scale_units": "years_before_2000ce",
+    "bias_audit_notes": "“Dinosaurs versus Rome” is a common North Atlantic classroom frame. This scene draws the comparison in linear time, pairs the Western Roman Empire with the Han dynasty, and says outright that Aksum and the Kushan Empire are missing. Dates are conventional teaching bounds.",
+    "coverage_warning": "Six anchors only. The 80 million years between Stegosaurus and T. rex are left empty so the gap stays visible."
+  }
+}

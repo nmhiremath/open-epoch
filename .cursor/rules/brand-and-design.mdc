@@ -1,0 +1,12 @@
+---
+description: Use the Open Epoch brand layer and editorial tokens. No one-off colors, no generic AI styling.
+alwaysApply: true
+---
+
+# Brand and design
+
+- Public name, tagline, and metadata: `brand.config.ts`. The codename in code stays `open-epoch`.
+- Colors, type, spacing, and radius: `tokens.json`. Visual rules: `docs/design/README.md`.
+- Every track color has a `hex` and a spoken `name`. Scenes store the token (`sage`), the canvas resolves the hex, and narration uses the name (Sage).
+- Surface is warm paper and ink, with hairline rules. Do not introduce neon gradients, glow, glassmorphism, or a default dark purple theme.
+- Marks live in `brand/logo.svg` and `brand/favicon.svg`. Recolor them from `tokens.json`, not with a new hex.

@@ -1,0 +1,14 @@
+---
+description: EpochSpec v1 is the only scene contract. Keep the schema, TypeScript, and Pydantic models in lockstep.
+alwaysApply: true
+---
+
+# EpochSpec
+
+The contract of record is `packages/spec/epochspec.v1.schema.json`. `packages/spec/src/types.ts` and `packages/spec/python/epochspec/models.py` match it field for field. The architecture is `docs/adr/001-epochspec-architecture.md`.
+
+- A new scene field lands in all three, plus a fixture or a test that exercises it. Then run `python3 packages/spec/scripts/validate.py`.
+- Time is years before 2000 CE (`start_bp` / `end_bp`). Do not store JavaScript `Date`s or radiocarbon BP (1950).
+- `apps/web` renders a scene. It does not invent events. `apps/api` emits scenes. It does not invent a second JSON shape. GraphQL camelCase is a translation at the edge.
+- Track color is a `color_token` key into `tokens.json`, never a hex in the scene.
+- Model-written items stay `status: "staged"` until a person promotes them.

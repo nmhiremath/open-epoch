@@ -1,0 +1,13 @@
+[project]
+name = "epochspec"
+version = "1.0.0"
+description = "EpochSpec v1 models — the Open Epoch scene contract."
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
