@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-body), "Palatino Linotype", Palatino, serif;
+  font-weight: 400;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.atlas {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 100dvh;
+  background: var(--paper);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 72px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--paper);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.brand-mark {
+  display: block;
+  width: 80px;
+  height: 32px;
+  flex: none;
+}
+
+.brand-mark svg {
+  display: block;
+  width: 80px;
+  height: 32px;
+}
+
+.brand-name {
+  margin: 0;
+  font-family: var(--font-display), "Iowan Old Style", Palatino, serif;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.brand-tagline {
+  margin: 2px 0 0;
+  color: var(--graphite);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.scale-toggle,
+.presets {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-hairline);
+}
+
+.scale-toggle button,
+.presets button {
+  padding: 6px 12px;
+  font-family: var(--font-ui), "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--ink-soft);
+}
+
+.scale-toggle button + button,
+.presets button + button {
+  border-left: 1px solid var(--hairline);
+}
+
+.scale-toggle button[aria-pressed="true"],
+.presets button[aria-pressed="true"] {
+  background: var(--paper-raised);
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--seal);
+}
+
+.readout {
+  margin: 0;
+  min-width: 18rem;
+  text-align: right;
+  font-family: var(--font-data), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--graphite);
+}
+
+.timeline {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.timeline:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+
+.timeline canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.plate {
+  flex: none;
+  max-height: 22vh;
+  overflow: auto;
+  padding: 10px 24px 14px;
+  border-top: 1px solid var(--hairline);
+  background: var(--paper);
+}
+
+.plate p {
+  margin: 0 0 6px;
+  max-width: 78rem;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.plate-query {
+  color: var(--ink);
+  font-family: var(--font-display), "Iowan Old Style", Palatino, serif;
+  font-size: 16px;
+}
+
+.plate-label {
+  color: var(--ink);
+  font-family: var(--font-ui), "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+
+.plate-warning {
+  color: var(--graphite);
+  font-size: 12.5px;
+}
+
+@media (max-width: 960px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .readout {
+    min-width: 0;
+    text-align: left;
+  }
+}
