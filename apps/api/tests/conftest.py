@@ -30,8 +30,8 @@ os.environ["DATABASE_URL"] = os.environ["TEST_DATABASE_URL"]
 os.environ.setdefault("API_CORS_ORIGINS", "http://localhost:3000")
 os.environ.setdefault("OPEN_EPOCH_ROOT", str(REPO))
 
-from open_epoch_api.main import create_app  # noqa: E402
-from open_epoch_api.seed import run_seed  # noqa: E402
+from open_epoch_api.main import create_app
+from open_epoch_api.seed import run_seed
 
 
 async def _reset_database() -> None:

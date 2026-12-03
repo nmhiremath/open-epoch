@@ -17,8 +17,8 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from open_epoch_api.config import normalize_async_url  # noqa: E402
-from open_epoch_api.tables import Base  # noqa: E402
+from open_epoch_api.config import normalize_async_url
+from open_epoch_api.tables import Base
 
 config = context.config
 if config.config_file_name is not None:

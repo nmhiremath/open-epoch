@@ -271,9 +271,9 @@ def _claim_id(
 
 
 def _assert_acyclic(parents: dict[str, str | None]) -> None:
-    for start in parents:
+    for start, parent in parents.items():
         seen: set[str] = set()
-        current = parents[start]
+        current = parent
         while current is not None:
             if current in seen or current == start:
                 raise SeedError(f"parent cycle involving {start}")

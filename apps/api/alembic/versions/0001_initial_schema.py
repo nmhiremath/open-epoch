@@ -8,16 +8,16 @@ Time columns are float8 years before 2000 CE. parent_id is a slug that may
 name a row in either periods or events, so it is not a foreign key.
 """
 
-from typing import Sequence, Union
+from collections.abc import Sequence
 
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision: str = "0001_initial"
-down_revision: Union[str, Sequence[str], None] = None
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | Sequence[str] | None = None
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 SLUG = r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
 PRECISION = "('ga', 'ma', 'ka', 'century', 'year', 'day')"

@@ -8,11 +8,17 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from strawberry.fastapi import GraphQLRouter
 
 from open_epoch_api.config import Settings
 from open_epoch_api.graphql_schema import schema
+
+# A refused connection, a timeout, and a driver error are the same outcome
+# for a caller: the database is not available. The response stays generic
+# so a failure cannot echo a connection string.
+_DB_UNAVAILABLE = (SQLAlchemyError, OSError, TimeoutError)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -40,7 +46,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         stack = AsyncExitStack()
         try:
             session = await stack.enter_async_context(request.app.state.sessionmaker())
-        except Exception:
+        except _DB_UNAVAILABLE:
             return JSONResponse({"detail": "database unavailable"}, status_code=503)
         request.state.session = session
         try:
@@ -61,7 +67,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         try:
             async with request.app.state.sessionmaker() as session:
                 await session.execute(text("SELECT 1"))
-        except Exception:
+        except _DB_UNAVAILABLE:
             return JSONResponse(
                 {"status": "degraded", "database": "unavailable"},
                 status_code=503,

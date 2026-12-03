@@ -1,0 +1,147 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install contract validators
+        run: python3 -m pip install "pydantic>=2" "jsonschema>=4"
+      - name: Validate EpochSpec, fixtures, and brand tokens
+        run: python3 packages/spec/scripts/validate.py
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Lint
+        run: npm run lint --if-present
+      - name: Test
+        run: npm test
+      - name: Build
+        run: npm run build
+
+  api:
+    runs-on: ubuntu-latest
+    # postgres / postgres exists only inside this job's database container.
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/open_epoch
+      TEST_DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/open_epoch_pytest
+      API_CORS_ORIGINS: http://localhost:3000
+      OPEN_EPOCH_ROOT: ${{ github.workspace }}
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: open_epoch
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d open_epoch"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python packages
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -e packages/spec/python
+          python3 -m pip install -e "apps/api[dev]"
+      - name: Lint
+        working-directory: apps/api
+        run: ruff check
+      - name: Migrate
+        working-directory: apps/api
+        run: alembic upgrade head
+      - name: Seed twice and require the same row counts
+        run: |
+          python3 -m open_epoch_api.seed
+          python3 - << 'PY'
+          import asyncio
+          import os
+          import asyncpg
+
+          async def counts():
+              conn = await asyncpg.connect(os.environ["DATABASE_URL"])
+              try:
+                  found = {}
+                  for table in ("periods", "events", "presets", "comparisons"):
+                      found[table] = await conn.fetchval(f"SELECT count(*) FROM {table}")
+                  return found
+              finally:
+                  await conn.close()
+
+          first = asyncio.run(counts())
+          anchors = first["periods"] + first["events"]
+          if not 120 <= anchors <= 150:
+              raise SystemExit(f"anchor count {anchors} is outside 120–150")
+          path = os.environ["COUNTS_PATH"]
+          with open(path, "w", encoding="utf-8") as handle:
+              handle.write(repr(first))
+          print("after first seed", first)
+          PY
+          python3 -m open_epoch_api.seed
+          python3 - << 'PY'
+          import asyncio
+          import os
+          import asyncpg
+
+          async def counts():
+              conn = await asyncpg.connect(os.environ["DATABASE_URL"])
+              try:
+                  found = {}
+                  for table in ("periods", "events", "presets", "comparisons"):
+                      found[table] = await conn.fetchval(f"SELECT count(*) FROM {table}")
+                  return found
+              finally:
+                  await conn.close()
+
+          second = asyncio.run(counts())
+          with open(os.environ["COUNTS_PATH"], encoding="utf-8") as handle:
+              first = handle.read()
+          if repr(second) != first:
+              raise SystemExit(f"seed is not idempotent: {first} then {second}")
+          print("after second seed", second)
+          PY
+        env:
+          COUNTS_PATH: /tmp/open-epoch-seed-counts.txt
+      - name: Audit the seed
+        run: python3 apps/api/scripts/audit_seed.py
+      - name: Test
+        working-directory: apps/api
+        run: python3 -m pytest
+      - name: Golden evals
+        run: python3 apps/api/evals/run_evals.py

@@ -1,0 +1,824 @@
+[
+  {
+    "id": "stego-trex-gap-vs-present",
+    "question": "Which gap is longer: the years between Stegosaurus and Tyrannosaurus rex, or the years between T. rex and the year 2000?",
+    "category": "comparative",
+    "query": {"start_bp": 250000000, "end_bp": 0, "scale_mode": "linear"},
+    "expected_entities": ["stegosaurus", "tyrannosaurus-rex"],
+    "expected_span_checks": [
+      {
+        "name": "Stegosaurus duration",
+        "measure": {"type": "duration", "entity": "stegosaurus"},
+        "expected_years": 9000000,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "T. rex duration",
+        "measure": {"type": "duration", "entity": "tyrannosaurus-rex"},
+        "expected_years": 2000000,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "Stegosaurus-to-T. rex gap exceeds T. rex-to-present",
+        "left": {
+          "type": "gap",
+          "earlier": "stegosaurus",
+          "from_edge": "end_bp",
+          "later": "tyrannosaurus-rex",
+          "to_edge": "start_bp"
+        },
+        "relation": "greater_than",
+        "right": {
+          "type": "gap",
+          "earlier": "tyrannosaurus-rex",
+          "from_edge": "end_bp",
+          "to_bp": 0
+        },
+        "uncertainty_tolerance": 1500000
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["earth", "life", "humanity"],
+      "scale_mode": "linear",
+      "minimum_entities": 16,
+      "coverage_warning": {"present": false},
+      "required_overlays": ["stegosaurus-to-trex-vs-present"]
+    }
+  },
+  {
+    "id": "dinosaurs-vs-western-rome",
+    "question": "How does the span of non-avian dinosaurs compare with the 502-year Western Roman Empire?",
+    "category": "comparative",
+    "query": {"start_bp": 250000000, "end_bp": 0, "scale_mode": "linear"},
+    "expected_entities": ["non-avian-dinosaurs", "western-roman-empire"],
+    "expected_span_checks": [
+      {
+        "name": "non-avian dinosaur span",
+        "measure": {"type": "duration", "entity": "non-avian-dinosaurs"},
+        "expected_years": 167230000,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Western Roman Empire span",
+        "measure": {"type": "duration", "entity": "western-roman-empire"},
+        "expected_years": 502,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "dinosaur span outlasts the Western Roman Empire",
+        "left": {"type": "duration", "entity": "non-avian-dinosaurs"},
+        "relation": "greater_than",
+        "right": {"type": "duration", "entity": "western-roman-empire"},
+        "uncertainty_tolerance": 1000000
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["earth", "life", "humanity"],
+      "scale_mode": "linear",
+      "minimum_entities": 16,
+      "coverage_warning": {"present": false},
+      "required_overlays": ["dinosaur-span-vs-roman-empire"]
+    }
+  },
+  {
+    "id": "cleopatra-pyramid-apollo",
+    "question": "Was Cleopatra closer in time to the Great Pyramid or to the Apollo 11 landing?",
+    "category": "comparative",
+    "query": {"start_bp": 5000, "end_bp": 0, "scale_mode": "linear"},
+    "expected_entities": ["great-pyramid", "cleopatra-vii", "apollo-11"],
+    "expected_span_checks": [
+      {
+        "name": "Great Pyramid year",
+        "measure": {"type": "bound", "entity": "great-pyramid", "edge": "start_bp"},
+        "expected_years": 4559,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Cleopatra's death",
+        "measure": {"type": "bound", "entity": "cleopatra-vii", "edge": "end_bp"},
+        "expected_years": 2029,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Apollo 11 year",
+        "measure": {"type": "bound", "entity": "apollo-11", "edge": "start_bp"},
+        "expected_years": 31,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "pyramid-to-Cleopatra exceeds Cleopatra-to-Apollo",
+        "left": {
+          "type": "gap",
+          "earlier": "great-pyramid",
+          "from_edge": "end_bp",
+          "later": "cleopatra-vii",
+          "to_edge": "end_bp"
+        },
+        "relation": "greater_than",
+        "right": {
+          "type": "gap",
+          "earlier": "cleopatra-vii",
+          "from_edge": "end_bp",
+          "later": "apollo-11",
+          "to_edge": "start_bp"
+        },
+        "uncertainty_tolerance": 50
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["earth", "life", "humanity"],
+      "scale_mode": "linear",
+      "minimum_entities": 20,
+      "coverage_warning": {"present": false},
+      "required_overlays": ["cleopatra-closer-to-moon-than-pyramid"]
+    }
+  },
+  {
+    "id": "uruk-indus-vs-industrial-era",
+    "question": "Do the Uruk period and the Mature Indus cities each last longer than the industrial era up to the year 2000?",
+    "category": "comparative",
+    "query": {"start_bp": 6500, "end_bp": 0, "scale_mode": "linear"},
+    "expected_entities": ["uruk-urbanism", "indus-tradition", "global-industrial-era"],
+    "expected_span_checks": [
+      {
+        "name": "Uruk duration",
+        "measure": {"type": "duration", "entity": "uruk-urbanism"},
+        "expected_years": 900,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Mature Indus duration",
+        "measure": {"type": "duration", "entity": "indus-tradition"},
+        "expected_years": 700,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "industrial era to 2000",
+        "measure": {"type": "duration", "entity": "global-industrial-era"},
+        "expected_years": 240,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "Uruk outlasts the industrial era",
+        "left": {"type": "duration", "entity": "uruk-urbanism"},
+        "relation": "greater_than",
+        "right": {"type": "duration", "entity": "global-industrial-era"},
+        "uncertainty_tolerance": 100
+      },
+      {
+        "name": "Mature Indus outlasts the industrial era",
+        "left": {"type": "duration", "entity": "indus-tradition"},
+        "relation": "greater_than",
+        "right": {"type": "duration", "entity": "global-industrial-era"},
+        "uncertainty_tolerance": 100
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["earth", "life", "humanity"],
+      "scale_mode": "linear",
+      "minimum_entities": 20,
+      "coverage_warning": {"present": false},
+      "required_overlays": ["indus-mesopotamia-vs-industrial-era"]
+    }
+  },
+  {
+    "id": "cosmic-log-is-mostly-empty",
+    "question": "On a log view from the Big Bang to the year 2000, where do Earth, the dinosaurs, and Homo sapiens sit, and how empty is that viewport?",
+    "category": "deep_time",
+    "query": {"start_bp": 14000000000, "end_bp": 0, "scale_mode": "log"},
+    "expected_entities": ["big-bang", "earth-forms", "non-avian-dinosaurs", "kpg-extinction", "homo-sapiens"],
+    "expected_span_checks": [
+      {
+        "name": "Big Bang year",
+        "measure": {"type": "bound", "entity": "big-bang", "edge": "start_bp"},
+        "expected_years": 13787000000,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Earth forms",
+        "measure": {"type": "bound", "entity": "earth-forms", "edge": "start_bp"},
+        "expected_years": 4540000000,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Homo sapiens span",
+        "measure": {"type": "duration", "entity": "homo-sapiens"},
+        "expected_years": 315000,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "Big Bang to Earth exceeds the whole Homo sapiens span",
+        "left": {
+          "type": "gap",
+          "earlier": "big-bang",
+          "from_edge": "end_bp",
+          "later": "earth-forms",
+          "to_edge": "start_bp"
+        },
+        "relation": "greater_than",
+        "right": {"type": "duration", "entity": "homo-sapiens"},
+        "uncertainty_tolerance": 50000000
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["cosmos", "earth", "life", "humanity"],
+      "scale_mode": "log",
+      "minimum_entities": 5,
+      "coverage_warning": {
+        "present": true,
+        "contains": ["Sparse coverage"],
+        "excludes": ["Regionally skewed"]
+      }
+    }
+  },
+  {
+    "id": "hadean-and-archean",
+    "question": "How long are the Hadean and the Archean, starting from the formation of Earth?",
+    "category": "deep_time",
+    "query": {"start_bp": 4600000000, "end_bp": 3600000000, "scale_mode": "log"},
+    "expected_entities": ["earth-forms", "hadean", "archean"],
+    "expected_span_checks": [
+      {
+        "name": "Hadean duration",
+        "measure": {"type": "duration", "entity": "hadean"},
+        "expected_years": 509000000,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Archean duration",
+        "measure": {"type": "duration", "entity": "archean"},
+        "expected_years": 1531000000,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "Archean outlasts the Hadean",
+        "left": {"type": "duration", "entity": "archean"},
+        "relation": "greater_than",
+        "right": {"type": "duration", "entity": "hadean"},
+        "uncertainty_tolerance": 5000000
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["earth"],
+      "scale_mode": "log",
+      "minimum_entities": 3,
+      "coverage_warning": {"present": false}
+    }
+  },
+  {
+    "id": "great-oxidation-before-eukaryotes",
+    "question": "Does the Great Oxidation precede eukaryotes, and how long did that oxygenation last?",
+    "category": "deep_time",
+    "query": {"start_bp": 2500000000, "end_bp": 1500000000, "scale_mode": "log"},
+    "expected_entities": ["great-oxidation", "eukaryotes-appear"],
+    "expected_span_checks": [
+      {
+        "name": "Great Oxidation duration",
+        "measure": {"type": "duration", "entity": "great-oxidation"},
+        "expected_years": 400000000,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "eukaryote appearance",
+        "measure": {"type": "bound", "entity": "eukaryotes-appear", "edge": "start_bp"},
+        "expected_years": 1800000000,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "Great Oxidation ends before eukaryotes appear",
+        "left": {
+          "type": "gap",
+          "earlier": "great-oxidation",
+          "from_edge": "end_bp",
+          "later": "eukaryotes-appear",
+          "to_edge": "start_bp"
+        },
+        "relation": "greater_than",
+        "right": {"type": "years", "value": 0},
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["earth", "life"],
+      "scale_mode": "log",
+      "minimum_entities": 2,
+      "coverage_warning": {"present": false}
+    }
+  },
+  {
+    "id": "phanerozoic-and-kpg",
+    "question": "How long is the Phanerozoic, and where does the end-Cretaceous extinction sit inside it?",
+    "category": "period_lookup",
+    "query": {"start_bp": 600000000, "end_bp": 0, "scale_mode": "log"},
+    "expected_entities": ["phanerozoic", "kpg-extinction", "non-avian-dinosaurs"],
+    "expected_span_checks": [
+      {
+        "name": "Phanerozoic duration",
+        "measure": {"type": "duration", "entity": "phanerozoic"},
+        "expected_years": 538800000,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "K-Pg extinction year",
+        "measure": {"type": "bound", "entity": "kpg-extinction", "edge": "start_bp"},
+        "expected_years": 66000000,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "years from the Phanerozoic base to the K-Pg",
+        "left": {
+          "type": "gap",
+          "earlier": "phanerozoic",
+          "from_edge": "start_bp",
+          "later": "kpg-extinction",
+          "to_edge": "start_bp"
+        },
+        "relation": "equal",
+        "right": {"type": "years", "value": 472800000},
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["earth", "life"],
+      "scale_mode": "log",
+      "minimum_entities": 10,
+      "coverage_warning": {"present": false}
+    }
+  },
+  {
+    "id": "pleistocene-meets-holocene",
+    "question": "Does the Pleistocene hand off to the Holocene at 11,700 years before 2000 CE, and how long has Homo sapiens been in the seed?",
+    "category": "period_lookup",
+    "query": {"start_bp": 3000000, "end_bp": 0, "scale_mode": "log"},
+    "expected_entities": ["pleistocene", "holocene", "homo-sapiens"],
+    "expected_span_checks": [
+      {
+        "name": "Pleistocene duration",
+        "measure": {"type": "duration", "entity": "pleistocene"},
+        "expected_years": 2568300,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Holocene duration",
+        "measure": {"type": "duration", "entity": "holocene"},
+        "expected_years": 11700,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Homo sapiens duration",
+        "measure": {"type": "duration", "entity": "homo-sapiens"},
+        "expected_years": 315000,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "Pleistocene ends where the Holocene starts",
+        "left": {"type": "bound", "entity": "pleistocene", "edge": "end_bp"},
+        "relation": "equal",
+        "right": {"type": "bound", "entity": "holocene", "edge": "start_bp"},
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["earth", "life", "humanity"],
+      "scale_mode": "log",
+      "minimum_entities": 4,
+      "coverage_warning": {"present": false}
+    }
+  },
+  {
+    "id": "cultivation-origins-envelope",
+    "question": "How long is the envelope for the origins of cultivation?",
+    "category": "period_lookup",
+    "query": {"start_bp": 12000, "end_bp": 0, "scale_mode": "linear"},
+    "expected_entities": ["cultivation-origins", "holocene"],
+    "expected_span_checks": [
+      {
+        "name": "cultivation envelope",
+        "measure": {"type": "duration", "entity": "cultivation-origins"},
+        "expected_years": 8000,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Holocene base",
+        "measure": {"type": "bound", "entity": "holocene", "edge": "start_bp"},
+        "expected_years": 11700,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "cultivation starts 300 years before the Holocene base",
+        "left": {
+          "type": "gap",
+          "earlier": "cultivation-origins",
+          "from_edge": "start_bp",
+          "later": "holocene",
+          "to_edge": "start_bp"
+        },
+        "relation": "equal",
+        "right": {"type": "years", "value": 300},
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["earth", "humanity"],
+      "scale_mode": "linear",
+      "minimum_entities": 20,
+      "coverage_warning": {"present": false}
+    }
+  },
+  {
+    "id": "south-asia-indus-cities",
+    "question": "How long did the Mature Indus cities last?",
+    "category": "regional",
+    "query": {"start_bp": 6000, "end_bp": 1400, "scale_mode": "linear"},
+    "expected_entities": ["indus-tradition"],
+    "expected_span_checks": [
+      {
+        "name": "Mature Indus duration",
+        "measure": {"type": "duration", "entity": "indus-tradition"},
+        "expected_years": 700,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Mature Indus start",
+        "measure": {"type": "bound", "entity": "indus-tradition", "edge": "start_bp"},
+        "expected_years": 4599,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "Indus end is later than its start",
+        "left": {"type": "bound", "entity": "indus-tradition", "edge": "start_bp"},
+        "relation": "greater_than",
+        "right": {"type": "bound", "entity": "indus-tradition", "edge": "end_bp"},
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["humanity"],
+      "scale_mode": "linear",
+      "minimum_entities": 10,
+      "coverage_warning": {"present": false}
+    }
+  },
+  {
+    "id": "east-asia-shang-and-han",
+    "question": "How long were the Shang and the Han, and how many years separate the end of the Shang from the start of the Han?",
+    "category": "regional",
+    "query": {"start_bp": 6000, "end_bp": 1400, "scale_mode": "linear"},
+    "expected_entities": ["shang-dynasty", "han-dynasty"],
+    "expected_span_checks": [
+      {
+        "name": "Shang duration",
+        "measure": {"type": "duration", "entity": "shang-dynasty"},
+        "expected_years": 554,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Han duration",
+        "measure": {"type": "duration", "entity": "han-dynasty"},
+        "expected_years": 421,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "years between the end of the Shang and the start of the Han",
+        "left": {
+          "type": "gap",
+          "earlier": "shang-dynasty",
+          "from_edge": "end_bp",
+          "later": "han-dynasty",
+          "to_edge": "start_bp"
+        },
+        "relation": "equal",
+        "right": {"type": "years", "value": 844},
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["humanity"],
+      "scale_mode": "linear",
+      "minimum_entities": 10,
+      "coverage_warning": {"present": false}
+    }
+  },
+  {
+    "id": "mena-pyramid-inside-old-kingdom",
+    "question": "Does the Great Pyramid fall inside the Old Kingdom, and how long is that kingdom?",
+    "category": "regional",
+    "query": {"start_bp": 5000, "end_bp": 4000, "scale_mode": "linear"},
+    "expected_entities": ["great-pyramid", "old-kingdom-egypt"],
+    "expected_span_checks": [
+      {
+        "name": "Old Kingdom duration",
+        "measure": {"type": "duration", "entity": "old-kingdom-egypt"},
+        "expected_years": 505,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Great Pyramid year",
+        "measure": {"type": "bound", "entity": "great-pyramid", "edge": "start_bp"},
+        "expected_years": 4559,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "Old Kingdom starts before the pyramid",
+        "left": {"type": "bound", "entity": "old-kingdom-egypt", "edge": "start_bp"},
+        "relation": "greater_than",
+        "right": {"type": "bound", "entity": "great-pyramid", "edge": "start_bp"},
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "pyramid is before the Old Kingdom ends",
+        "left": {"type": "bound", "entity": "great-pyramid", "edge": "end_bp"},
+        "relation": "greater_than",
+        "right": {"type": "bound", "entity": "old-kingdom-egypt", "edge": "end_bp"},
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["humanity"],
+      "scale_mode": "linear",
+      "minimum_entities": 4,
+      "coverage_warning": {"present": false}
+    }
+  },
+  {
+    "id": "sub-saharan-aksum-and-mali",
+    "question": "How long were the Aksumite kingdom and the Mali Empire?",
+    "category": "regional",
+    "query": {"start_bp": 2000, "end_bp": 0, "scale_mode": "linear"},
+    "expected_entities": ["aksumite-kingdom", "mali-empire", "year-of-africa"],
+    "expected_span_checks": [
+      {
+        "name": "Aksum duration",
+        "measure": {"type": "duration", "entity": "aksumite-kingdom"},
+        "expected_years": 840,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Mali duration",
+        "measure": {"type": "duration", "entity": "mali-empire"},
+        "expected_years": 365,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Year of Africa",
+        "measure": {"type": "bound", "entity": "year-of-africa", "edge": "start_bp"},
+        "expected_years": 40,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "Aksum outlasts Mali",
+        "left": {"type": "duration", "entity": "aksumite-kingdom"},
+        "relation": "greater_than",
+        "right": {"type": "duration", "entity": "mali-empire"},
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["humanity"],
+      "scale_mode": "linear",
+      "minimum_entities": 8,
+      "coverage_warning": {"present": false}
+    }
+  },
+  {
+    "id": "europe-rome-beside-han",
+    "question": "Set the Western Roman Empire beside the Han dynasty. How many years does each span in this seed?",
+    "category": "regional",
+    "query": {"start_bp": 2300, "end_bp": 1500, "scale_mode": "linear"},
+    "expected_entities": ["western-roman-empire", "han-dynasty"],
+    "expected_span_checks": [
+      {
+        "name": "Western Roman Empire duration",
+        "measure": {"type": "duration", "entity": "western-roman-empire"},
+        "expected_years": 502,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Han duration",
+        "measure": {"type": "duration", "entity": "han-dynasty"},
+        "expected_years": 421,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "Rome's seed span is longer than the Han span",
+        "left": {"type": "duration", "entity": "western-roman-empire"},
+        "relation": "greater_than",
+        "right": {"type": "duration", "entity": "han-dynasty"},
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["humanity"],
+      "scale_mode": "linear",
+      "minimum_entities": 6,
+      "coverage_warning": {"present": false}
+    }
+  },
+  {
+    "id": "americas-olmec-cahokia-inca",
+    "question": "How long were the Olmec horizon, Cahokia, and the Inca Empire?",
+    "category": "regional",
+    "query": {"start_bp": 3200, "end_bp": 400, "scale_mode": "linear"},
+    "expected_entities": ["olmec-horizon", "cahokia", "inca-empire"],
+    "expected_span_checks": [
+      {
+        "name": "Olmec horizon duration",
+        "measure": {"type": "duration", "entity": "olmec-horizon"},
+        "expected_years": 800,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Cahokia duration",
+        "measure": {"type": "duration", "entity": "cahokia"},
+        "expected_years": 300,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Inca duration",
+        "measure": {"type": "duration", "entity": "inca-empire"},
+        "expected_years": 95,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "Olmec horizon outlasts the Inca Empire",
+        "left": {"type": "duration", "entity": "olmec-horizon"},
+        "relation": "greater_than",
+        "right": {"type": "duration", "entity": "inca-empire"},
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["humanity"],
+      "scale_mode": "linear",
+      "minimum_entities": 6,
+      "coverage_warning": {"present": false}
+    }
+  },
+  {
+    "id": "oceania-sahul-lapita-maori",
+    "question": "How long is the human history of Sahul next to Lapita and the Māori settlement?",
+    "category": "regional",
+    "query": {"start_bp": 50000, "end_bp": 0, "scale_mode": "linear"},
+    "expected_entities": ["sahul-human-history", "lapita", "maori-settlement"],
+    "expected_span_checks": [
+      {
+        "name": "Sahul human history",
+        "measure": {"type": "duration", "entity": "sahul-human-history"},
+        "expected_years": 50000,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Lapita duration",
+        "measure": {"type": "duration", "entity": "lapita"},
+        "expected_years": 1000,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Māori settlement duration",
+        "measure": {"type": "duration", "entity": "maori-settlement"},
+        "expected_years": 100,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "Sahul outlasts Lapita",
+        "left": {"type": "duration", "entity": "sahul-human-history"},
+        "relation": "greater_than",
+        "right": {"type": "duration", "entity": "lapita"},
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["earth", "life", "humanity"],
+      "scale_mode": "linear",
+      "minimum_entities": 10,
+      "coverage_warning": {"present": false}
+    }
+  },
+  {
+    "id": "holocene-many-regions",
+    "question": "In a linear Holocene that includes South Asia, East Asia, Northeast Africa, West Africa, the Mediterranean, the Andes, and Near Oceania, does the scene warn that only one region is in view?",
+    "category": "bias_check",
+    "query": {"start_bp": 11700, "end_bp": 0, "scale_mode": "linear"},
+    "expected_entities": [
+      "indus-tradition",
+      "han-dynasty",
+      "old-kingdom-egypt",
+      "mali-empire",
+      "western-roman-empire",
+      "inca-empire",
+      "lapita",
+      "sahul-human-history"
+    ],
+    "expected_span_checks": [
+      {
+        "name": "Sahul duration",
+        "measure": {"type": "duration", "entity": "sahul-human-history"},
+        "expected_years": 50000,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Western Roman Empire duration",
+        "measure": {"type": "duration", "entity": "western-roman-empire"},
+        "expected_years": 502,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "Sahul's human history outlasts the Western Roman Empire",
+        "left": {"type": "duration", "entity": "sahul-human-history"},
+        "relation": "greater_than",
+        "right": {"type": "duration", "entity": "western-roman-empire"},
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["earth", "life", "humanity"],
+      "scale_mode": "linear",
+      "minimum_entities": 40,
+      "coverage_warning": {
+        "present": false,
+        "excludes": ["Regionally skewed", "Sparse coverage"]
+      }
+    }
+  },
+  {
+    "id": "apollo-window-regionally-skewed",
+    "question": "In a window tight on the Apollo 11 landing, does the scene warn that North America is the only named historical region in view?",
+    "category": "bias_check",
+    "query": {"start_bp": 36, "end_bp": 26, "scale_mode": "linear"},
+    "expected_entities": ["apollo-11"],
+    "expected_span_checks": [
+      {
+        "name": "Apollo 11 is a point in 1969",
+        "measure": {"type": "duration", "entity": "apollo-11"},
+        "expected_years": 0,
+        "uncertainty_tolerance": 0
+      },
+      {
+        "name": "Apollo 11 year",
+        "measure": {"type": "bound", "entity": "apollo-11", "edge": "start_bp"},
+        "expected_years": 31,
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "gap_assertions": [
+      {
+        "name": "years from Apollo 11 to the year 2000",
+        "left": {
+          "type": "gap",
+          "earlier": "apollo-11",
+          "from_edge": "end_bp",
+          "to_bp": 0
+        },
+        "relation": "equal",
+        "right": {"type": "years", "value": 31},
+        "uncertainty_tolerance": 0
+      }
+    ],
+    "expected_epochspec_assertions": {
+      "required_tracks": ["humanity"],
+      "scale_mode": "linear",
+      "minimum_entities": 4,
+      "coverage_warning": {
+        "present": true,
+        "contains": ["Regionally skewed", "North America"],
+        "excludes": ["Sparse coverage"]
+      }
+    }
+  }
+]
